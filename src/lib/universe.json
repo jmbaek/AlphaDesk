@@ -1,0 +1,4098 @@
+[
+  {
+    "symbol": "A",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "AA",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "AAL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "AAOI",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "AAON",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "AAPL",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ABBV",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "ABNB",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "ABT",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "ACGL",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "ACI",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "ACM",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ACN",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ADBE",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ADC",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "ADI",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ADM",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "ADP",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ADSK",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ADT",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "AEE",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "AEIS",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "AEP",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "AES",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "AFG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "AFL",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "AFRM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "AGCO",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "AGNC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "AGO",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "AHR",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "AIG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "AIT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "AIZ",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "AJG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "AKAM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ALAB",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ALB",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "ALGM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ALGN",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "ALK",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ALL",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "ALLE",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ALLY",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "ALM",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "ALNY",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "ALSN",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "AM",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "AMAT",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "AMCR",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "AMD",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "AME",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "AMG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "AMGN",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "AMH",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "AMKR",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "AMP",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "AMT",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "AMTM",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "AMZN",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "AN",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "ANET",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "AON",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "AOS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "APA",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "APD",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "APG",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "APH",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "APLD",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "APO",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "APP",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "APPF",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "APTV",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "AR",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "ARE",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "ARES",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "ARM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ARMK",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "ARW",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ARWR",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "AS",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "ASND",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "ASTS",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "ATI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ATO",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "ATR",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "AU",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "AUGO",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "AUR",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "AVAV",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "AVB",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "AVGO",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "AVT",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "AVTR",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "AVY",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "AWI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "AWK",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "AXON",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "AXP",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "AXS",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "AXSM",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "AXTA",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "AYI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "AZO",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "BA",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "BAC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "BAH",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "BALL",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "BAM",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "BAX",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "BBIO",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "BBWI",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "BBY",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "BC",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "BDX",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "BE",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "BEN",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "BEPC",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "BF-A",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "BF-B",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "BFAM",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "BG",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "BHF",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "BIIB",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "BILL",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "BIO",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "BIRK",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "BJ",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "BKNG",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "BKR",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "BLDR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "BLK",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "BLSH",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "BMNR",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "BMRN",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "BMY",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "BNY",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "BOKF",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "BPOP",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "BR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "BRK-B",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "BRKR",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "BRO",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "BROS",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "BRX",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "BSX",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "BSY",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "BURL",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "BWA",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "BWXT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "BX",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "BXP",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "BYD",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "C",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CACC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CACI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CAG",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "CAH",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "CAI",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "CAR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CARR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CART",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "CASY",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "CAT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CAVA",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "CB",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CBC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CBOE",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CBRE",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "CBSH",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CCC",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CCI",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "CCK",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "CCL",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "CDE",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "CDNS",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CDW",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CE",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "CEG",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "CELH",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "CF",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "CFG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CFR",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CGNX",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CHD",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "CHDN",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "CHE",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "CHH",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "CHRD",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "CHRW",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CHTR",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "CHWY",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "CHYM",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CI",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "CIEN",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CINF",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CL",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "CLF",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "CLH",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CLX",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "CMCSA",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "CME",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CMG",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "CMI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CMS",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "CNA",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CNC",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "CNH",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CNM",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CNP",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "COF",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "COHR",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "COIN",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "COKE",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "COLB",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "COLD",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "COLM",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "COO",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "COP",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "COR",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "CORT",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "COST",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "CPAY",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CPB",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "CPNG",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "CPRT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CPT",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "CR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CRBG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "CRCL",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CRDO",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CRH",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "CRL",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "CRM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CROX",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "CRS",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "CRUS",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CRWD",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CRWV",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CSCO",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CSGP",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "CSL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CSX",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CTAS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CTSH",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "CTVA",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "CUBE",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "CUZ",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "CVNA",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "CVS",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "CVX",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "CW",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "CWEN",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "CZR",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "D",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "DAL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "DAR",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "DASH",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "DBX",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "DCI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "DD",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "DDOG",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "DDS",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "DE",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "DECK",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "DELL",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "DG",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "DGX",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "DHI",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "DHR",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "DINO",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "DIS",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "DKNG",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "DKS",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "DLB",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "DLR",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "DLTR",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "DOC",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "DOCN",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "DOCS",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "DOCU",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "DOV",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "DOW",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "DOX",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "DPZ",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "DRI",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "DRS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "DT",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "DTE",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "DTM",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "DUK",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "DUOL",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "DVA",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "DVN",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "DXCM",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "DY",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "EBAY",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "ECG",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ECHO",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "ECL",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "ED",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "EEFT",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "EFX",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "EG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "EGP",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "EHC",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "EIX",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "EL",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "ELAN",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "ELF",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "ELS",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "ELV",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "EME",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "EMN",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "EMR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ENPH",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ENSG",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "ENTG",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "EOG",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "EPAM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "EPR",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "EQH",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "EQIX",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "EQR",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "EQT",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "ES",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "ESAB",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ESI",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "ESS",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "ESTC",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ETN",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ETR",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "ETSY",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "EVR",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "EVRG",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "EW",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "EWBC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "EXC",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "EXE",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "EXEL",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "EXLS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "EXP",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "EXPD",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "EXPE",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "EXR",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "F",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "FAF",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "FANG",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "FAST",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "FBIN",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "FCN",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "FCNCA",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "FCX",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "FDS",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "FDX",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "FDXF",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "FE",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "FERG",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "FFIV",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "FHB",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "FHN",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "FICO",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "FIG",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "FIGR",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "FIS",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "FISV",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "FITB",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "FIVE",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "FIX",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "FLEX",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "FLS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "FLUT",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "FN",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "FNB",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "FND",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "FNF",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "FORM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "FOUR",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "FOX",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "FOXA",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "FPS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "FR",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "FRHC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "FRMI",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "FRPT",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "FRT",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "FSLR",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "FTAI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "FTI",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "FTNT",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "FTV",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "FWONA",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "FWONK",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "G",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "GAP",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "GD",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "GDDY",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "GE",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "GEHC",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "GEN",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "GEV",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "GFS",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "GGG",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "GH",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "GILD",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "GIS",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "GL",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "GLPI",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "GLW",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "GLXY",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "GM",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "GME",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "GMED",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "GNRC",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "GNTX",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "GOOG",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "GOOGL",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "GPC",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "GPK",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "GPN",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "GRMN",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "GS",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "GSAT",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "GTES",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "GTLB",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "GTM",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "GWRE",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "GWW",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "GXO",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "H",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "HAL",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "HALO",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "HAS",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "HAYW",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "HBAN",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "HCA",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "HD",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "HEI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "HEI-A",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "HHH",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "HIG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "HII",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "HL",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "HLI",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "HLNE",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "HLT",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "HOLX",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "HON",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "HONA",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "HOOD",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "HPE",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "HPQ",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "HR",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "HRB",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "HRL",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "HSIC",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "HST",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "HSY",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "HUBB",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "HUBS",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "HUM",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "HWM",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "HXL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "IBKR",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "IBM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ICE",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "IDA",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "IDXX",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "IESC",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "IEX",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "IFF",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "ILMN",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "INCY",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "INGM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "INGR",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "INSM",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "INTC",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "INTU",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "INVH",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "IONQ",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "IONS",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "IOT",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "IP",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "IPGP",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "IQV",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "IR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "IRDM",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "IREN",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "IRM",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "ISRG",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "IT",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ITT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ITW",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "IVZ",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "J",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "JAN",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "JAZZ",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "JBHT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "JBL",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "JCI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "JEF",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "JHX",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "JKHY",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "JLL",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "JNJ",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "JPM",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "KBR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "KD",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "KDP",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "KEX",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "KEY",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "KEYS",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "KHC",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "KIM",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "KKR",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "KLAC",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "KMB",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "KMI",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "KMX",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "KNSL",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "KNX",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "KO",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "KR",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "KRC",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "KRMN",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "KTOS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "KVUE",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "KVYO",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "L",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "LAD",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "LAMR",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "LAZ",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "LBRDA",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "LBRDK",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "LBTYA",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "LBTYK",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "LDOS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "LEA",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "LECO",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "LEN",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "LEN-B",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "LFUS",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "LH",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "LHX",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "LII",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "LIN",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "LINE",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "LITE",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "LKQ",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "LLY",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "LLYVA",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "LLYVK",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "LMT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "LNC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "LNG",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "LNT",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "LOAR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "LOPE",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "LOW",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "LPLA",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "LPX",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "LRCX",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "LSCC",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "LSTR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "LULU",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "LUV",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "LVS",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "LW",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "LYB",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "LYFT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "LYV",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "M",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "MA",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "MAA",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "MANH",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "MAR",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "MAS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "MAT",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "MBGL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "MCD",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "MCHP",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "MCK",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "MCO",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "MDB",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "MDGL",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "MDLN",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "MDLZ",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "MDT",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "MDU",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "MEDP",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "MET",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "META",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "MFP",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "MGM",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "MHK",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "MIDD",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "MKC",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "MKL",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "MKSI",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "MKTX",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "MLI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "MLM",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "MMM",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "MNST",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "MO",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "MOD",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "MOH",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "MORN",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "MOS",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "MP",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "MPC",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "MPT",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "MPWR",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "MRK",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "MRNA",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "MRP",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "MRSH",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "MRVL",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "MS",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "MSA",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "MSCI",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "MSFT",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "MSGS",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "MSI",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "MSM",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "MSTR",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "MTB",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "MTCH",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "MTD",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "MTDR",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "MTG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "MTN",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "MTSI",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "MTZ",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "MU",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "MUSA",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "MWH",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "NBIX",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "NCLH",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "NDAQ",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "NDSN",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "NEE",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "NEM",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "NET",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "NEU",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "NFG",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "NFLX",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "NI",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "NIQ",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "NKE",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "NLY",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "NNN",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "NOC",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "NOV",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "NOW",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "NRG",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "NSC",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "NTAP",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "NTNX",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "NTRA",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "NTRS",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "NU",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "NUE",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "NVDA",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "NVR",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "NVST",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "NVT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "NWS",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "NWSA",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "NXST",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "NXT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "NYT",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "O",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "OC",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ODFL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "OGE",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "OGN",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "OHI",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "OKE",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "OKLO",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "OKTA",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "OLED",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "OLLI",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "OLN",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "OMC",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "OMF",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "ON",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ONON",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "ONTO",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ORCL",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ORI",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "ORLY",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "OSK",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "OTIS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "OVV",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "OWL",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "OXY",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "OZK",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "P",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "PAG",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "PANW",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "PATH",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "PAYC",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "PAYX",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "PB",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "PCAR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "PCG",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "PCOR",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "PCTY",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "PEG",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "PEGA",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "PEN",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "PEP",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "PFE",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "PFG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "PFGC",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "PG",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "PGR",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "PH",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "PHM",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "PINS",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "PKG",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "PL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "PLD",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "PLNT",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "PLTR",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "PM",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "PNC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "PNFP",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "PNR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "PNW",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "PODD",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "POOL",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "POST",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "POWL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "PPC",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "PPG",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "PPL",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "PPLI",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "PR",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "PRI",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "PRIM",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "PRMB",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "PRU",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "PSA",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "PSN",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "PSX",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "PTC",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "PVH",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "PWR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "PYPL",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "Q",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "QCOM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "QGEN",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "QRVO",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "QS",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "QSR",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "QXO",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "R",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "RAL",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "RBA",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "RBC",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "RBLX",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "RBRK",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "RCL",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "RDDT",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "REG",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "REGN",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "REXR",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "REYN",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "RF",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "RGA",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "RGEN",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "RGLD",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "RHI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "RITM",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "RIVN",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "RJF",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "RKLB",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "RKT",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "RL",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "RLI",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "RMBS",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "RMD",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "RNG",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "RNR",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "ROIV",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "ROK",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ROKU",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "ROL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ROP",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ROST",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "RPM",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "RPRX",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "RRC",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "RRX",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "RS",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "RSG",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "RTX",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "RVMD",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "RVTY",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "RYAN",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "RYN",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "S",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "SAIA",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "SAIC",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "SAIL",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "SANM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "SARO",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "SBAC",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "SBUX",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "SCCO",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "SCHW",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "SCI",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "SEB",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "SEIC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "SF",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "SFD",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "SFM",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "SGI",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "SHC",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "SHOP",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "SHW",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "SIRI",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "SITE",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "SITM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "SJM",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "SLB",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "SLGN",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "SLM",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "SMCI",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "SMG",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "SMMT",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "SMTC",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "SN",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "SNA",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "SNDK",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "SNDR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "SNOW",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "SNPS",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "SNX",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "SO",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "SOFI",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "SOLS",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "SOLV",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "SON",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "SPCX",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "SPG",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "SPGI",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "SPOT",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "SPXC",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "SRE",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "SSB",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "SSD",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "SSNC",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ST",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "STAG",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "STE",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "STLD",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "STRL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "STT",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "STWD",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "STZ",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "SUI",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "SUNB",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "SW",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "SWK",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "SWKS",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "SYF",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "SYK",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "SYY",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "T",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "TAP",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "TDG",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "TDY",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "TEAM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "TECH",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "TEM",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "TER",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "TFC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "TFSL",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "TFX",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "TGT",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "THC",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "THG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "THO",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "TIGO",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "TJX",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "TKO",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "TKR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "TLN",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "TMO",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "TMUS",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "TNL",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "TOL",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "TOST",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "TPG",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "TPL",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "TPR",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "TREX",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "TRGP",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "TRMB",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "TROW",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "TRU",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "TRV",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "TSCO",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "TSLA",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "TSN",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "TT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "TTC",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "TTD",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "TTEK",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "TTMI",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "TTWO",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "TW",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "TWLO",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "TXN",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "TXRH",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "TXT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "TYL",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "U",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "UAL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "UBER",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "UDR",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "UGI",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "UHAL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "UHAL-B",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "UHS",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "UI",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ULS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "ULTA",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "UNH",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "UNM",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "UNP",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "UPS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "URI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "USB",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "USFD",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "UTHR",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "UWMC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "V",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "VEEV",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "VFC",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "VIAV",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "VICI",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "VICR",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "VIK",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "VIRT",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "VKTX",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "VLO",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "VLTO",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "VMC",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "VMI",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "VMRK",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "VNO",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "VNOM",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "VNT",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "VOYA",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "VRSK",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "VRSN",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "VRT",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "VRTX",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "VSNT",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "VST",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "VTR",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "VTRS",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "VVV",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "VZ",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "W",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "WAB",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "WAL",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "WAT",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "WBD",
+    "sector": "Communication Services"
+  },
+  {
+    "symbol": "WBS",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "WCC",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "WDAY",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "WDC",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "WEC",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "WELL",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "WEX",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "WFC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "WFRD",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "WH",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "WHR",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "WING",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "WLK",
+    "sector": "Basic Materials"
+  },
+  {
+    "symbol": "WM",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "WMB",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "WMS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "WMT",
+    "sector": "Consumer Defensive"
+  },
+  {
+    "symbol": "WPC",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "WRB",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "WSC",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "WSM",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "WSO",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "WST",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "WTFC",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "WTM",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "WTRG",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "WTS",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "WTW",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "WU",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "WULF",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "WWD",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "WY",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "WYNN",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "XE",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "XEL",
+    "sector": "Utilities"
+  },
+  {
+    "symbol": "XOM",
+    "sector": "Energy"
+  },
+  {
+    "symbol": "XP",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "XPO",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "XYL",
+    "sector": "Industrials"
+  },
+  {
+    "symbol": "XYZ",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "YETI",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "YUM",
+    "sector": "Consumer Cyclical"
+  },
+  {
+    "symbol": "Z",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "ZBH",
+    "sector": "Healthcare"
+  },
+  {
+    "symbol": "ZBRA",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ZG",
+    "sector": "Real Estate"
+  },
+  {
+    "symbol": "ZION",
+    "sector": "Financial Services"
+  },
+  {
+    "symbol": "ZM",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ZS",
+    "sector": "Technology"
+  },
+  {
+    "symbol": "ZTS",
+    "sector": "Healthcare"
+  }
+]

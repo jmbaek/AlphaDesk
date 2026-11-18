@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.jbaek.alpha-desk</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/jbaek/Documents/AlphaDesk</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/bin/node</string>
+		<string>/Users/jbaek/Documents/AlphaDesk/node_modules/next/dist/bin/next</string>
+		<string>start</string>
+		<string>-H</string>
+		<string>0.0.0.0</string>
+		<string>-p</string>
+		<string>3001</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>/Users/jbaek</string>
+		<key>PATH</key>
+		<string>/usr/local/bin:/usr/bin:/bin</string>
+		<key>NODE_ENV</key>
+		<string>production</string>
+		<key>PORT</key>
+		<string>3001</string>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ThrottleInterval</key>
+	<integer>10</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>StandardOutPath</key>
+	<string>/Users/jbaek/Library/Logs/AlphaDesk/stdout.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/jbaek/Library/Logs/AlphaDesk/stderr.log</string>
+</dict>
+</plist>

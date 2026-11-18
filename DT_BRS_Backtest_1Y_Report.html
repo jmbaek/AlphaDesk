@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DT-BRS 1-Year Backtest Report — Alpha Desk</title>
+  <style>
+    :root {
+      --navy: #102033;
+      --navy-2: #173049;
+      --paper: #f3efe6;
+      --card: #fffcf7;
+      --ink: #1c1915;
+      --muted: #6b6458;
+      --line: #ddd4c4;
+      --accent: #c45c26;
+      --up: #1b7a4e;
+      --down: #b42318;
+      --hold: #a16207;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+      padding: 2rem 1.25rem 3rem;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .serif {
+      font-family: "Source Serif 4", Georgia, Cambria, serif;
+    }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+    }
+    .panel-pad {
+      padding: 1.25rem 1.5rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--navy);
+      padding: 1rem 1.15rem;
+    }
+    .kpi-card.up { border-left-color: var(--up); }
+    .kpi-card.accent { border-left-color: var(--accent); }
+    .kpi-card.hold { border-left-color: var(--hold); }
+    .kpi-card.down { border-left-color: var(--down); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .kpi-val {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 960px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      background: #f9f6ef;
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eee6d8;
+      vertical-align: middle;
+      font-variant-numeric: tabular-nums;
+    }
+    tr:hover td {
+      background: #f7f1e6;
+    }
+    .text-right { text-align: right; }
+    .up-text { color: var(--up); font-weight: 650; }
+    .down-text { color: var(--down); font-weight: 650; }
+    .muted { color: var(--muted); }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-a { background: rgba(27, 122, 78, 0.14); color: #1b7a4e; }
+    .pill-b1 { background: rgba(23, 48, 73, 0.14); color: #173049; }
+    .pill-b2 { background: rgba(196, 92, 38, 0.15); color: #c45c26; }
+    .pill-c { background: rgba(180, 35, 24, 0.14); color: #b42318; }
+    .callout {
+      background: #f9f6ef;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--up);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    .rules-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 0.85rem 1.25rem;
+      background: #f9f6ef;
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+    }
+    .rules-bar strong { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="margin-bottom: 1.25rem;">
+      <span class="badge">1-Year Historical Backtest Report · 2026-01-28 to 2026-11-18</span>
+      <h1 class="serif">Dual-Tranche Breakout &amp; Retest Strategy (DT-BRS) — 1-Year Backtest</h1>
+      <p class="subtitle">
+        Empirical validation across <strong>992</strong> liquid US equities &amp; ETFs (Market Cap ≥ $2B, Avg Volume ≥ 400K) over the trailing 12 months.
+      </p>
+    </div>
+
+    <div class="rules-bar">
+      <div><strong>1. Base Setup:</strong> 12-day sideways box (depth 1.5%–10%), ≥2 ceiling tests within 1.5%, close within 3% of resistance</div>
+      <div><strong>2. Technical Filter:</strong> Close &gt; rising 20-day EMA, quiet base volume ≤ 0.95x 50d avg</div>
+      <div><strong>3. Split Entry:</strong> T1 (50%) Buy-Stop @ +0.25% / Limit +1.0% · T2 (50%) Retest @ +0.1% or 3d High Tight Flag</div>
+      <div><strong>4. Exit &amp; Risk:</strong> ATR-adjusted stop (3.5%–5.0%), scale 50% @ +2R + breakeven stop, full exit @ +3R / 20-EMA trail / 15d max hold</div>
+    </div>
+
+    <!-- Top KPI Strip -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Triggered Trades</div>
+        <div class="kpi-val">3,599</div>
+        <div class="kpi-sub">Across 992 liquid US stocks &amp; ETFs</div>
+      </div>
+      <div class="kpi-card up">
+        <div class="kpi-label">Total Net Profit (R-Multiples)</div>
+        <div class="kpi-val up-text">+272.99R</div>
+        <div class="kpi-sub">+$68,248 at $250/R ($25k acct)</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="kpi-label">Win Rate &amp; Payoff Ratio</div>
+        <div class="kpi-val">39.5%</div>
+        <div class="kpi-sub">Avg Win +1.22R vs Avg Loss -0.67R (1.82x)</div>
+      </div>
+      <div class="kpi-card up">
+        <div class="kpi-label">Profit Factor</div>
+        <div class="kpi-val">1.19</div>
+        <div class="kpi-sub">+1737R gross wins / -1464R gross losses</div>
+      </div>
+      <div class="kpi-card hold">
+        <div class="kpi-label">Drawdown Saved vs 100% Entry</div>
+        <div class="kpi-val up-text">+308.13R</div>
+        <div class="kpi-sub">50% T1 cap cut fakeout losses from -1.0R to -0.53R</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Avg Holding Period</div>
+        <div class="kpi-val">9.5 Days</div>
+        <div class="kpi-sub">Max holding window capped at 15 trading days</div>
+      </div>
+    </div>
+
+    <!-- Key Finding Callout -->
+    <div class="callout">
+      <strong>Key Quantitative Finding — Why the 50/50 Dual-Tranche Split Beats Single-Tranche Breakouts by +308.13R:</strong>
+      In a naive 100% single-tranche breakout strategy, the <strong>1,385</strong> false breakouts (&ldquo;fakeouts&rdquo;) would have suffered full 100%-size stop-outs (<strong>-1475.06R</strong> total loss, dragging overall strategy returns down to <strong>-35.14R</strong>). By staging only 50% on Tranche 1 and requiring a confirmed breakout + pullback retest (Scenario A) or High Tight Flag (Scenario B2) before deploying Tranche 2, DT-BRS cut false-breakout losses in half (to <strong>-737.45R</strong>) while capturing 100% size on high-probability retests (<strong>50.5% win rate, +379.67R</strong>) and High Tight Flags (<strong>79.8% win rate, +201.25R</strong>).
+    </div>
+
+    <!-- Cumulative R Chart -->
+    <div class="panel panel-pad">
+      <div style="display:flex; justify-content:space-between; align-items: baseline; flex-wrap:wrap; gap:1rem; margin-bottom:0.75rem;">
+        <div>
+          <h2 class="serif">Cumulative R-Multiple Equity Curve (DT-BRS 50/50 Split vs Naive 100% Breakout)</h2>
+          <p class="subtitle">Monthly cumulative net R generated across all triggered setups (2026-01-28 – 2026-11-18)</p>
+        </div>
+        <div style="display:flex; gap:1.25rem; font-size:12px;">
+          <span><span style="display:inline-block;width:12px;height:3px;background:#1b7a4e;vertical-align:middle;margin-right:6px;"></span><strong>DT-BRS 50/50 Split (+272.99R)</strong></span>
+          <span><span style="display:inline-block;width:12px;height:3px;background:#b42318;vertical-align:middle;margin-right:6px;"></span>Naive 100% Breakout (-35.14R)</span>
+        </div>
+      </div>
+      <div style="background:#f9f6ef; border:1px solid var(--line); padding:0.75rem;">
+        <svg viewBox="0 0 880 300" style="width:100%; height:auto; max-height:320px; display:block;">
+          <!-- Zero baseline -->
+          <line x1="55" y1="135.6" x2="850" y2="135.6" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4" />
+          <text x="47" y="139.6" text-anchor="end" font-size="11" fill="#6b6458">0R</text>
+
+          <!-- Naive 100% Breakout Line -->
+          <polyline fill="none" stroke="#b42318" stroke-width="2.2" stroke-dasharray="5 4" points="55.0,119.3 143.3,136.8 231.7,158.8 320.0,132.2 408.3,160.6 496.7,120.1 585.0,158.6 673.3,230.5 761.7,260.0 850.0,148.8" />
+
+          <!-- DT-BRS Cumulative R Line -->
+          <polyline fill="none" stroke="#1b7a4e" stroke-width="3" points="55.0,118.4 143.3,126.9 231.7,135.9 320.0,101.9 408.3,109.1 496.7,68.9 585.0,73.7 673.3,119.7 761.7,134.8 850.0,33.2" />
+
+          
+                <circle cx="55.0" cy="119.3" r="3.5" fill="#b42318" />
+                <circle cx="55.0" cy="118.4" r="4.5" fill="#1b7a4e" stroke="#fffcf7" stroke-width="1.5" />
+                <text x="55.0" y="108.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b7a4e">+46R</text>
+                <text x="55.0" y="288" text-anchor="middle" font-size="10.5" fill="#6b6458">2026-01</text>
+              
+                <circle cx="143.3" cy="136.8" r="3.5" fill="#b42318" />
+                <circle cx="143.3" cy="126.9" r="4.5" fill="#1b7a4e" stroke="#fffcf7" stroke-width="1.5" />
+                <text x="143.3" y="116.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b7a4e">+23R</text>
+                <text x="143.3" y="288" text-anchor="middle" font-size="10.5" fill="#6b6458">2026-02</text>
+              
+                <circle cx="231.7" cy="158.8" r="3.5" fill="#b42318" />
+                <circle cx="231.7" cy="135.9" r="4.5" fill="#1b7a4e" stroke="#fffcf7" stroke-width="1.5" />
+                <text x="231.7" y="125.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b7a4e">-1R</text>
+                <text x="231.7" y="288" text-anchor="middle" font-size="10.5" fill="#6b6458">2026-03</text>
+              
+                <circle cx="320.0" cy="132.2" r="3.5" fill="#b42318" />
+                <circle cx="320.0" cy="101.9" r="4.5" fill="#1b7a4e" stroke="#fffcf7" stroke-width="1.5" />
+                <text x="320.0" y="91.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b7a4e">+90R</text>
+                <text x="320.0" y="288" text-anchor="middle" font-size="10.5" fill="#6b6458">2026-04</text>
+              
+                <circle cx="408.3" cy="160.6" r="3.5" fill="#b42318" />
+                <circle cx="408.3" cy="109.1" r="4.5" fill="#1b7a4e" stroke="#fffcf7" stroke-width="1.5" />
+                <text x="408.3" y="99.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b7a4e">+71R</text>
+                <text x="408.3" y="288" text-anchor="middle" font-size="10.5" fill="#6b6458">2026-05</text>
+              
+                <circle cx="496.7" cy="120.1" r="3.5" fill="#b42318" />
+                <circle cx="496.7" cy="68.9" r="4.5" fill="#1b7a4e" stroke="#fffcf7" stroke-width="1.5" />
+                <text x="496.7" y="58.900000000000006" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b7a4e">+178R</text>
+                <text x="496.7" y="288" text-anchor="middle" font-size="10.5" fill="#6b6458">2026-06</text>
+              
+                <circle cx="585.0" cy="158.6" r="3.5" fill="#b42318" />
+                <circle cx="585.0" cy="73.7" r="4.5" fill="#1b7a4e" stroke="#fffcf7" stroke-width="1.5" />
+                <text x="585.0" y="63.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b7a4e">+165R</text>
+                <text x="585.0" y="288" text-anchor="middle" font-size="10.5" fill="#6b6458">2026-07</text>
+              
+                <circle cx="673.3" cy="230.5" r="3.5" fill="#b42318" />
+                <circle cx="673.3" cy="119.7" r="4.5" fill="#1b7a4e" stroke="#fffcf7" stroke-width="1.5" />
+                <text x="673.3" y="109.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b7a4e">+42R</text>
+                <text x="673.3" y="288" text-anchor="middle" font-size="10.5" fill="#6b6458">2026-08</text>
+              
+                <circle cx="761.7" cy="260.0" r="3.5" fill="#b42318" />
+                <circle cx="761.7" cy="134.8" r="4.5" fill="#1b7a4e" stroke="#fffcf7" stroke-width="1.5" />
+                <text x="761.7" y="124.80000000000001" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b7a4e">+2R</text>
+                <text x="761.7" y="288" text-anchor="middle" font-size="10.5" fill="#6b6458">2026-09</text>
+              
+                <circle cx="850.0" cy="148.8" r="3.5" fill="#b42318" />
+                <circle cx="850.0" cy="33.2" r="4.5" fill="#1b7a4e" stroke="#fffcf7" stroke-width="1.5" />
+                <text x="850.0" y="23.200000000000003" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b7a4e">+273R</text>
+                <text x="850.0" y="288" text-anchor="middle" font-size="10.5" fill="#6b6458">2026-10</text>
+              
+        </svg>
+      </div>
+    </div>
+
+    <!-- Scenario Breakdown Table -->
+    <div class="panel">
+      <div class="panel-pad" style="border-bottom:1px solid var(--line); padding-bottom:0.85rem;">
+        <h2 class="serif">Performance by DT-BRS Execution Scenario</h2>
+        <p class="subtitle">How the 4 execution paths contributed to total return and risk protection</p>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Execution Scenario</th>
+              <th>Position Fill Structure</th>
+              <th class="text-right">Trades</th>
+              <th class="text-right">% of Total</th>
+              <th class="text-right">Win Rate</th>
+              <th class="text-right">Avg R / Trade</th>
+              <th class="text-right">DT-BRS Net R</th>
+              <th class="text-right">100% Entry Net R</th>
+              <th class="text-right">DT-BRS Edge</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td><strong>Scenario A: Classic Retest (100% Filled)</strong></td>
+                <td><span class="pill pill-a">Tranche 1 + Retest Limit Fill</span></td>
+                <td class="text-right">1,498</td>
+                <td class="text-right muted">41.6%</td>
+                <td class="text-right">50.5%</td>
+                <td class="text-right up-text">+0.25R</td>
+                <td class="text-right up-text">+379.67R</td>
+                <td class="text-right up-text">+379.67R</td>
+                <td class="text-right up-text">+0.00R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>Scenario B1: Runaway Rocket (50% T1 Only)</strong></td>
+                <td><span class="pill pill-b1">Tranche 1 Breakout Surge</span></td>
+                <td class="text-right">458</td>
+                <td class="text-right muted">12.7%</td>
+                <td class="text-right">100.0%</td>
+                <td class="text-right up-text">+0.94R</td>
+                <td class="text-right up-text">+429.52R</td>
+                <td class="text-right up-text">+859.00R</td>
+                <td class="text-right down-text">-429.48R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>Scenario B2: Runaway + High Tight Flag (100% Filled)</strong></td>
+                <td><span class="pill pill-b2">Tranche 1 + 3–5d Flag Breakout</span></td>
+                <td class="text-right">258</td>
+                <td class="text-right muted">7.2%</td>
+                <td class="text-right">79.8%</td>
+                <td class="text-right up-text">+0.78R</td>
+                <td class="text-right up-text">+201.25R</td>
+                <td class="text-right up-text">+201.25R</td>
+                <td class="text-right up-text">+0.00R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>Scenario C: False Breakout Stop-Out (50% T1 Capped)</strong></td>
+                <td><span class="pill pill-c">Tranche 2 Unfilled — 0.5R Cap</span></td>
+                <td class="text-right">1,385</td>
+                <td class="text-right muted">38.5%</td>
+                <td class="text-right">0.0%</td>
+                <td class="text-right down-text">-0.53R</td>
+                <td class="text-right down-text">-737.45R</td>
+                <td class="text-right down-text">-1475.06R</td>
+                <td class="text-right up-text">+737.61R</td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Monthly & Sector Breakdown Grid -->
+    <div class="grid-2">
+      <div class="panel" style="margin-bottom:0;">
+        <div class="panel-pad" style="border-bottom:1px solid var(--line); padding-bottom:0.85rem;">
+          <h2 class="serif">Monthly Performance Breakdown</h2>
+          <p class="subtitle">Month-by-month signal volume, win rate, and net R</p>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th class="text-right">Trades</th>
+                <th class="text-right">Win Rate</th>
+                <th class="text-right">Monthly Net R</th>
+                <th class="text-right">Cumulative R</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td><strong>2026-01</strong></td>
+                  <td class="text-right">85</td>
+                  <td class="text-right">52.9%</td>
+                  <td class="text-right up-text">+45.76R</td>
+                  <td class="text-right up-text">+45.76R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>2026-02</strong></td>
+                  <td class="text-right">372</td>
+                  <td class="text-right">35.8%</td>
+                  <td class="text-right down-text">-22.59R</td>
+                  <td class="text-right up-text">+23.17R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>2026-03</strong></td>
+                  <td class="text-right">155</td>
+                  <td class="text-right">23.2%</td>
+                  <td class="text-right down-text">-23.90R</td>
+                  <td class="text-right down-text">-0.73R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>2026-04</strong></td>
+                  <td class="text-right">540</td>
+                  <td class="text-right">45.2%</td>
+                  <td class="text-right up-text">+90.49R</td>
+                  <td class="text-right up-text">+89.76R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>2026-05</strong></td>
+                  <td class="text-right">362</td>
+                  <td class="text-right">30.7%</td>
+                  <td class="text-right down-text">-19.18R</td>
+                  <td class="text-right up-text">+70.58R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>2026-06</strong></td>
+                  <td class="text-right">401</td>
+                  <td class="text-right">51.9%</td>
+                  <td class="text-right up-text">+107.19R</td>
+                  <td class="text-right up-text">+177.77R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>2026-07</strong></td>
+                  <td class="text-right">567</td>
+                  <td class="text-right">35.3%</td>
+                  <td class="text-right down-text">-12.87R</td>
+                  <td class="text-right up-text">+164.90R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>2026-08</strong></td>
+                  <td class="text-right">449</td>
+                  <td class="text-right">25.8%</td>
+                  <td class="text-right down-text">-122.43R</td>
+                  <td class="text-right up-text">+42.47R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>2026-09</strong></td>
+                  <td class="text-right">204</td>
+                  <td class="text-right">23.5%</td>
+                  <td class="text-right down-text">-40.27R</td>
+                  <td class="text-right up-text">+2.20R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>2026-10</strong></td>
+                  <td class="text-right">464</td>
+                  <td class="text-right">60.1%</td>
+                  <td class="text-right up-text">+270.79R</td>
+                  <td class="text-right up-text">+272.99R</td>
+                </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:0;">
+        <div class="panel-pad" style="border-bottom:1px solid var(--line); padding-bottom:0.85rem;">
+          <h2 class="serif">Performance by Sector &amp; ETFs</h2>
+          <p class="subtitle">Ranked by total net R contribution over the 1-year test</p>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Sector</th>
+                <th class="text-right">Trades</th>
+                <th class="text-right">Win Rate</th>
+                <th class="text-right">Avg R</th>
+                <th class="text-right">Net R</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td><strong>Financial Services</strong></td>
+                  <td class="text-right">592</td>
+                  <td class="text-right">43.1%</td>
+                  <td class="text-right up-text">+0.16R</td>
+                  <td class="text-right up-text">+96.85R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>Industrials</strong></td>
+                  <td class="text-right">543</td>
+                  <td class="text-right">40.0%</td>
+                  <td class="text-right up-text">+0.11R</td>
+                  <td class="text-right up-text">+59.02R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>Energy</strong></td>
+                  <td class="text-right">178</td>
+                  <td class="text-right">47.8%</td>
+                  <td class="text-right up-text">+0.28R</td>
+                  <td class="text-right up-text">+50.06R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>Healthcare</strong></td>
+                  <td class="text-right">457</td>
+                  <td class="text-right">40.0%</td>
+                  <td class="text-right up-text">+0.08R</td>
+                  <td class="text-right up-text">+38.77R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>Real Estate</strong></td>
+                  <td class="text-right">273</td>
+                  <td class="text-right">42.1%</td>
+                  <td class="text-right up-text">+0.10R</td>
+                  <td class="text-right up-text">+26.64R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>Consumer Cyclical</strong></td>
+                  <td class="text-right">392</td>
+                  <td class="text-right">37.2%</td>
+                  <td class="text-right up-text">+0.04R</td>
+                  <td class="text-right up-text">+15.89R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>Basic Materials</strong></td>
+                  <td class="text-right">108</td>
+                  <td class="text-right">38.9%</td>
+                  <td class="text-right up-text">+0.06R</td>
+                  <td class="text-right up-text">+6.37R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>ETF</strong></td>
+                  <td class="text-right">77</td>
+                  <td class="text-right">44.2%</td>
+                  <td class="text-right up-text">+0.02R</td>
+                  <td class="text-right up-text">+1.84R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>Technology</strong></td>
+                  <td class="text-right">393</td>
+                  <td class="text-right">33.8%</td>
+                  <td class="text-right up-text">+0.00R</td>
+                  <td class="text-right up-text">+1.54R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>Consumer Defensive</strong></td>
+                  <td class="text-right">244</td>
+                  <td class="text-right">36.5%</td>
+                  <td class="text-right down-text">-0.01R</td>
+                  <td class="text-right down-text">-3.04R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>Utilities</strong></td>
+                  <td class="text-right">190</td>
+                  <td class="text-right">36.3%</td>
+                  <td class="text-right down-text">-0.02R</td>
+                  <td class="text-right down-text">-4.69R</td>
+                </tr>
+              
+                <tr>
+                  <td><strong>Communication Services</strong></td>
+                  <td class="text-right">152</td>
+                  <td class="text-right">34.2%</td>
+                  <td class="text-right down-text">-0.11R</td>
+                  <td class="text-right down-text">-16.26R</td>
+                </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top 25 Winning Trades -->
+    <div class="panel">
+      <div class="panel-pad" style="border-bottom:1px solid var(--line); padding-bottom:0.85rem;">
+        <h2 class="serif">Top 25 DT-BRS Winning Trades (Last 12 Months)</h2>
+        <p class="subtitle">Highest R-multiple setups captured by the Dual-Tranche system</p>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Sector</th>
+              <th>Entry Date</th>
+              <th>Exit Date</th>
+              <th class="text-right">Hold</th>
+              <th class="text-right">Resistance</th>
+              <th class="text-right">T1 Fill</th>
+              <th class="text-right">T2 Fill</th>
+              <th class="text-right">Exit Price</th>
+              <th>Scenario</th>
+              <th>Exit Reason</th>
+              <th class="text-right">Price Return</th>
+              <th class="text-right">Realized R</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td><strong>BMY</strong> <span class="muted" style="font-size:11px;">Bristol-Myers Squibb C</span></td>
+                <td class="muted">Healthcare</td>
+                <td>2026-07-13</td>
+                <td>2026-07-30</td>
+                <td class="text-right">14d</td>
+                <td class="text-right">$58.58</td>
+                <td class="text-right">$58.73</td>
+                <td class="text-right">$57.05</td>
+                <td class="text-right">$65.42</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+13.01%</td>
+                <td class="text-right up-text">+2.88R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>FTNT</strong> <span class="muted" style="font-size:11px;">Fortinet, Inc.</span></td>
+                <td class="muted">Technology</td>
+                <td>2026-04-21</td>
+                <td>2026-05-07</td>
+                <td class="text-right">13d</td>
+                <td class="text-right">$84.25</td>
+                <td class="text-right">$84.46</td>
+                <td class="text-right">$83.10</td>
+                <td class="text-right">$97.12</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+15.92%</td>
+                <td class="text-right up-text">+2.66R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>MTDR</strong> <span class="muted" style="font-size:11px;">Matador Resources Comp</span></td>
+                <td class="muted">Energy</td>
+                <td>2026-03-17</td>
+                <td>2026-03-30</td>
+                <td class="text-right">10d</td>
+                <td class="text-right">$57.50</td>
+                <td class="text-right">$57.64</td>
+                <td class="text-right">$56.81</td>
+                <td class="text-right">$66.28</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+15.82%</td>
+                <td class="text-right up-text">+2.64R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>TOL</strong> <span class="muted" style="font-size:11px;">Toll Brothers, Inc.</span></td>
+                <td class="muted">Consumer Cyclical</td>
+                <td>2026-06-09</td>
+                <td>2026-06-24</td>
+                <td class="text-right">11d</td>
+                <td class="text-right">$141.12</td>
+                <td class="text-right">$141.47</td>
+                <td class="text-right">$139.60</td>
+                <td class="text-right">$161.63</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+15.01%</td>
+                <td class="text-right up-text">+2.64R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>DINO</strong> <span class="muted" style="font-size:11px;">HF Sinclair Corporatio</span></td>
+                <td class="muted">Energy</td>
+                <td>2026-01-29</td>
+                <td>2026-02-06</td>
+                <td class="text-right">7d</td>
+                <td class="text-right">$51.21</td>
+                <td class="text-right">$51.66</td>
+                <td class="text-right">$51.06</td>
+                <td class="text-right">$58.65</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+14.19%</td>
+                <td class="text-right up-text">+2.63R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>DVN</strong> <span class="muted" style="font-size:11px;">Devon Energy Corporati</span></td>
+                <td class="muted">Energy</td>
+                <td>2026-01-30</td>
+                <td>2026-02-19</td>
+                <td class="text-right">14d</td>
+                <td class="text-right">$39.83</td>
+                <td class="text-right">$39.93</td>
+                <td class="text-right">$39.46</td>
+                <td class="text-right">$45.84</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+15.48%</td>
+                <td class="text-right up-text">+2.62R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>PFGC</strong> <span class="muted" style="font-size:11px;">Performance Food Group</span></td>
+                <td class="muted">Consumer Defensive</td>
+                <td>2026-10-15</td>
+                <td>2026-11-04</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$95.26</td>
+                <td class="text-right">$96.20</td>
+                <td class="text-right">$95.36</td>
+                <td class="text-right">$106.31</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+10.99%</td>
+                <td class="text-right up-text">+2.62R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>XLK</strong> <span class="muted" style="font-size:11px;">Technology Select Sect</span></td>
+                <td class="muted">ETF</td>
+                <td>2026-04-22</td>
+                <td>2026-05-08</td>
+                <td class="text-right">13d</td>
+                <td class="text-right">$154.81</td>
+                <td class="text-right">$156.22</td>
+                <td class="text-right">$154.96</td>
+                <td class="text-right">$172.63</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+10.95%</td>
+                <td class="text-right up-text">+2.62R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>F</strong> <span class="muted" style="font-size:11px;">Ford Motor Company</span></td>
+                <td class="muted">Consumer Cyclical</td>
+                <td>2026-07-17</td>
+                <td>2026-07-29</td>
+                <td class="text-right">9d</td>
+                <td class="text-right">$14.27</td>
+                <td class="text-right">$14.31</td>
+                <td class="text-right">$14.17</td>
+                <td class="text-right">$16.14</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+13.34%</td>
+                <td class="text-right up-text">+2.61R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>PHM</strong> <span class="muted" style="font-size:11px;">PulteGroup, Inc.</span></td>
+                <td class="muted">Consumer Cyclical</td>
+                <td>2026-06-09</td>
+                <td>2026-06-24</td>
+                <td class="text-right">11d</td>
+                <td class="text-right">$120.00</td>
+                <td class="text-right">$120.30</td>
+                <td class="text-right">$119.21</td>
+                <td class="text-right">$135.18</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+12.88%</td>
+                <td class="text-right up-text">+2.61R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>AXTA</strong> <span class="muted" style="font-size:11px;">Axalta Coating Systems</span></td>
+                <td class="muted">Basic Materials</td>
+                <td>2026-10-16</td>
+                <td>2026-11-04</td>
+                <td class="text-right">14d</td>
+                <td class="text-right">$33.73</td>
+                <td class="text-right">$33.81</td>
+                <td class="text-right">$33.55</td>
+                <td class="text-right">$37.35</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+10.90%</td>
+                <td class="text-right up-text">+2.61R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>VIRT</strong> <span class="muted" style="font-size:11px;">Virtu Financial, Inc.</span></td>
+                <td class="muted">Financial Services</td>
+                <td>2026-03-24</td>
+                <td>2026-04-09</td>
+                <td class="text-right">12d</td>
+                <td class="text-right">$42.88</td>
+                <td class="text-right">$42.99</td>
+                <td class="text-right">$42.55</td>
+                <td class="text-right">$49.38</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+15.45%</td>
+                <td class="text-right up-text">+2.60R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>EXC</strong> <span class="muted" style="font-size:11px;">Exelon Corporation</span></td>
+                <td class="muted">Utilities</td>
+                <td>2026-10-14</td>
+                <td>2026-10-30</td>
+                <td class="text-right">13d</td>
+                <td class="text-right">$42.12</td>
+                <td class="text-right">$42.46</td>
+                <td class="text-right">$42.16</td>
+                <td class="text-right">$46.93</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+10.92%</td>
+                <td class="text-right up-text">+2.60R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>QCOM</strong> <span class="muted" style="font-size:11px;">QUALCOMM Incorporated</span></td>
+                <td class="muted">Technology</td>
+                <td>2026-09-10</td>
+                <td>2026-09-21</td>
+                <td class="text-right">8d</td>
+                <td class="text-right">$170.63</td>
+                <td class="text-right">$172.13</td>
+                <td class="text-right">$170.78</td>
+                <td class="text-right">$195.17</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+13.83%</td>
+                <td class="text-right up-text">+2.59R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>CME</strong> <span class="muted" style="font-size:11px;">CME Group Inc.</span></td>
+                <td class="muted">Financial Services</td>
+                <td>2026-10-09</td>
+                <td>2026-10-23</td>
+                <td class="text-right">11d</td>
+                <td class="text-right">$276.44</td>
+                <td class="text-right">$278.38</td>
+                <td class="text-right">$276.72</td>
+                <td class="text-right">$307.60</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+10.83%</td>
+                <td class="text-right up-text">+2.59R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>XPO</strong> <span class="muted" style="font-size:11px;">XPO, Inc.</span></td>
+                <td class="muted">Industrials</td>
+                <td>2026-04-01</td>
+                <td>2026-04-17</td>
+                <td class="text-right">12d</td>
+                <td class="text-right">$194.55</td>
+                <td class="text-right">$196.27</td>
+                <td class="text-right">$194.74</td>
+                <td class="text-right">$225.70</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+15.44%</td>
+                <td class="text-right up-text">+2.58R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>MTZ</strong> <span class="muted" style="font-size:11px;">MasTec, Inc.</span></td>
+                <td class="muted">Industrials</td>
+                <td>2026-04-22</td>
+                <td>2026-05-05</td>
+                <td class="text-right">10d</td>
+                <td class="text-right">$375.14</td>
+                <td class="text-right">$378.31</td>
+                <td class="text-right">$375.52</td>
+                <td class="text-right">$433.90</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+15.12%</td>
+                <td class="text-right up-text">+2.58R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>FOX</strong> <span class="muted" style="font-size:11px;">Fox Corporation</span></td>
+                <td class="muted">Communication Services</td>
+                <td>2026-07-28</td>
+                <td>2026-08-14</td>
+                <td class="text-right">14d</td>
+                <td class="text-right">$51.84</td>
+                <td class="text-right">$51.97</td>
+                <td class="text-right">$51.64</td>
+                <td class="text-right">$58.45</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+12.83%</td>
+                <td class="text-right up-text">+2.58R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>ULTA</strong> <span class="muted" style="font-size:11px;">Ulta Beauty, Inc.</span></td>
+                <td class="muted">Consumer Cyclical</td>
+                <td>2026-10-09</td>
+                <td>2026-10-22</td>
+                <td class="text-right">10d</td>
+                <td class="text-right">$564.21</td>
+                <td class="text-right">$568.14</td>
+                <td class="text-right">$564.77</td>
+                <td class="text-right">$633.75</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+11.88%</td>
+                <td class="text-right up-text">+2.58R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>ZBH</strong> <span class="muted" style="font-size:11px;">Zimmer Biomet Holdings</span></td>
+                <td class="muted">Healthcare</td>
+                <td>2026-10-16</td>
+                <td>2026-11-04</td>
+                <td class="text-right">14d</td>
+                <td class="text-right">$94.38</td>
+                <td class="text-right">$95.00</td>
+                <td class="text-right">$94.47</td>
+                <td class="text-right">$104.99</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+10.82%</td>
+                <td class="text-right up-text">+2.58R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>TRGP</strong> <span class="muted" style="font-size:11px;">Targa Resources Corp.</span></td>
+                <td class="muted">Energy</td>
+                <td>2026-04-29</td>
+                <td>2026-05-19</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$248.37</td>
+                <td class="text-right">$250.00</td>
+                <td class="text-right">$248.62</td>
+                <td class="text-right">$276.25</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+10.81%</td>
+                <td class="text-right up-text">+2.58R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>ECHO</strong> <span class="muted" style="font-size:11px;">EchoStar Corporation</span></td>
+                <td class="muted">Communication Services</td>
+                <td>2026-05-11</td>
+                <td>2026-05-18</td>
+                <td class="text-right">6d</td>
+                <td class="text-right">$127.15</td>
+                <td class="text-right">$127.88</td>
+                <td class="text-right">$127.00</td>
+                <td class="text-right">$147.05</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+15.39%</td>
+                <td class="text-right up-text">+2.57R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>ZTS</strong> <span class="muted" style="font-size:11px;">Zoetis Inc.</span></td>
+                <td class="muted">Healthcare</td>
+                <td>2026-10-12</td>
+                <td>2026-11-02</td>
+                <td class="text-right">16d</td>
+                <td class="text-right">$74.81</td>
+                <td class="text-right">$75.00</td>
+                <td class="text-right">$74.54</td>
+                <td class="text-right">$83.18</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+11.25%</td>
+                <td class="text-right up-text">+2.57R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>VIRT</strong> <span class="muted" style="font-size:11px;">Virtu Financial, Inc.</span></td>
+                <td class="muted">Financial Services</td>
+                <td>2026-06-09</td>
+                <td>2026-06-18</td>
+                <td class="text-right">8d</td>
+                <td class="text-right">$53.94</td>
+                <td class="text-right">$54.07</td>
+                <td class="text-right">$53.75</td>
+                <td class="text-right">$62.08</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+15.15%</td>
+                <td class="text-right up-text">+2.56R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>WEC</strong> <span class="muted" style="font-size:11px;">WEC Energy Group, Inc.</span></td>
+                <td class="muted">Utilities</td>
+                <td>2026-10-13</td>
+                <td>2026-10-30</td>
+                <td class="text-right">14d</td>
+                <td class="text-right">$104.91</td>
+                <td class="text-right">$105.47</td>
+                <td class="text-right">$105.01</td>
+                <td class="text-right">$116.54</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+10.74%</td>
+                <td class="text-right up-text">+2.56R</td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Most Recent 25 Completed Trades -->
+    <div class="panel">
+      <div class="panel-pad" style="border-bottom:1px solid var(--line); padding-bottom:0.85rem;">
+        <h2 class="serif">Most Recent 25 Completed DT-BRS Trades</h2>
+        <p class="subtitle">Latest chronological executions across the liquid universe</p>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Sector</th>
+              <th>Entry Date</th>
+              <th>Exit Date</th>
+              <th class="text-right">Hold</th>
+              <th class="text-right">Resistance</th>
+              <th class="text-right">Avg Entry</th>
+              <th class="text-right">Exit Price</th>
+              <th>Scenario</th>
+              <th>Exit Reason</th>
+              <th class="text-right">Price Return</th>
+              <th class="text-right">Realized R</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td><strong>XLF</strong> <span class="muted" style="font-size:11px;">Financial Select Secto</span></td>
+                <td class="muted">ETF</td>
+                <td>2026-10-29</td>
+                <td>2026-11-18</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$56.65</td>
+                <td class="text-right">$56.75</td>
+                <td class="text-right">$56.53</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right down-text">-0.40%</td>
+                <td class="text-right down-text">-0.11R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>EPR</strong> <span class="muted" style="font-size:11px;">EPR Properties</span></td>
+                <td class="muted">Real Estate</td>
+                <td>2026-10-29</td>
+                <td>2026-11-18</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$56.80</td>
+                <td class="text-right">$56.94</td>
+                <td class="text-right">$60.07</td>
+                <td><span class="pill pill-b1">B_RUNAWAY</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+5.50%</td>
+                <td class="text-right up-text">+0.89R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>XLU</strong> <span class="muted" style="font-size:11px;">Utilities Select Secto</span></td>
+                <td class="muted">ETF</td>
+                <td>2026-10-29</td>
+                <td>2026-11-18</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$42.87</td>
+                <td class="text-right">$42.94</td>
+                <td class="text-right">$43.58</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+1.49%</td>
+                <td class="text-right up-text">+0.43R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>MTN</strong> <span class="muted" style="font-size:11px;">Vail Resorts, Inc.</span></td>
+                <td class="muted">Consumer Cyclical</td>
+                <td>2026-10-29</td>
+                <td>2026-11-18</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$154.64</td>
+                <td class="text-right">$154.91</td>
+                <td class="text-right">$154.63</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right down-text">-0.18%</td>
+                <td class="text-right down-text">-0.04R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>TTC</strong> <span class="muted" style="font-size:11px;">The Toro Company</span></td>
+                <td class="muted">Industrials</td>
+                <td>2026-10-29</td>
+                <td>2026-11-18</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$106.00</td>
+                <td class="text-right">$106.19</td>
+                <td class="text-right">$104.66</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right down-text">-1.44%</td>
+                <td class="text-right down-text">-0.41R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>REG</strong> <span class="muted" style="font-size:11px;">Regency Centers Corpor</span></td>
+                <td class="muted">Real Estate</td>
+                <td>2026-10-29</td>
+                <td>2026-11-18</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$74.50</td>
+                <td class="text-right">$74.63</td>
+                <td class="text-right">$74.82</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+0.25%</td>
+                <td class="text-right up-text">+0.07R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>PVH</strong> <span class="muted" style="font-size:11px;">PVH Corp.</span></td>
+                <td class="muted">Consumer Cyclical</td>
+                <td>2026-10-29</td>
+                <td>2026-11-18</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$87.19</td>
+                <td class="text-right">$87.41</td>
+                <td class="text-right">$96.20</td>
+                <td><span class="pill pill-b1">B_RUNAWAY</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+10.06%</td>
+                <td class="text-right up-text">+1.00R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>WFC</strong> <span class="muted" style="font-size:11px;">Wells Fargo & Company</span></td>
+                <td class="muted">Financial Services</td>
+                <td>2026-10-29</td>
+                <td>2026-11-18</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$84.72</td>
+                <td class="text-right">$84.93</td>
+                <td class="text-right">$81.90</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">Hard Stop-Loss (-3.5%)</td>
+                <td class="text-right down-text">-3.57%</td>
+                <td class="text-right down-text">-1.01R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>PFG</strong> <span class="muted" style="font-size:11px;">Principal Financial Gr</span></td>
+                <td class="muted">Financial Services</td>
+                <td>2026-10-28</td>
+                <td>2026-11-18</td>
+                <td class="text-right">16d</td>
+                <td class="text-right">$111.98</td>
+                <td class="text-right">$112.18</td>
+                <td class="text-right">$111.60</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right down-text">-0.52%</td>
+                <td class="text-right down-text">-0.15R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>ULTA</strong> <span class="muted" style="font-size:11px;">Ulta Beauty, Inc.</span></td>
+                <td class="muted">Consumer Cyclical</td>
+                <td>2026-10-29</td>
+                <td>2026-11-18</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$635.51</td>
+                <td class="text-right">$636.63</td>
+                <td class="text-right">$654.09</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+2.74%</td>
+                <td class="text-right up-text">+0.70R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>DGX</strong> <span class="muted" style="font-size:11px;">Quest Diagnostics Inco</span></td>
+                <td class="muted">Healthcare</td>
+                <td>2026-10-28</td>
+                <td>2026-11-18</td>
+                <td class="text-right">16d</td>
+                <td class="text-right">$244.33</td>
+                <td class="text-right">$244.75</td>
+                <td class="text-right">$258.10</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+5.45%</td>
+                <td class="text-right up-text">+1.38R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>TDG</strong> <span class="muted" style="font-size:11px;">TransDigm Group Incorp</span></td>
+                <td class="muted">Industrials</td>
+                <td>2026-10-29</td>
+                <td>2026-11-18</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$1154.85</td>
+                <td class="text-right">$1157.74</td>
+                <td class="text-right">$1175.48</td>
+                <td><span class="pill pill-b1">B_RUNAWAY</span></td>
+                <td class="muted">20-EMA Trail Exit</td>
+                <td class="text-right up-text">+1.53%</td>
+                <td class="text-right up-text">+0.61R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>TFC</strong> <span class="muted" style="font-size:11px;">Truist Financial Corpo</span></td>
+                <td class="muted">Financial Services</td>
+                <td>2026-10-29</td>
+                <td>2026-11-18</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$49.23</td>
+                <td class="text-right">$49.31</td>
+                <td class="text-right">$48.14</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right down-text">-2.38%</td>
+                <td class="text-right down-text">-0.68R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>MTB</strong> <span class="muted" style="font-size:11px;">M&T Bank Corporation</span></td>
+                <td class="muted">Financial Services</td>
+                <td>2026-10-29</td>
+                <td>2026-11-17</td>
+                <td class="text-right">14d</td>
+                <td class="text-right">$223.46</td>
+                <td class="text-right">$224.02</td>
+                <td class="text-right">$216.18</td>
+                <td><span class="pill pill-c">C_FAKEOUT</span></td>
+                <td class="muted">Hard Stop-Loss (-3.5%)</td>
+                <td class="text-right down-text">-3.50%</td>
+                <td class="text-right down-text">-0.50R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>NKE</strong> <span class="muted" style="font-size:11px;">NIKE, Inc.</span></td>
+                <td class="muted">Consumer Cyclical</td>
+                <td>2026-10-29</td>
+                <td>2026-11-17</td>
+                <td class="text-right">14d</td>
+                <td class="text-right">$38.44</td>
+                <td class="text-right">$38.51</td>
+                <td class="text-right">$36.97</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">Hard Stop-Loss (-4.1%)</td>
+                <td class="text-right down-text">-4.00%</td>
+                <td class="text-right down-text">-0.98R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>BNY</strong> <span class="muted" style="font-size:11px;">The Bank of New York M</span></td>
+                <td class="muted">Financial Services</td>
+                <td>2026-10-27</td>
+                <td>2026-11-17</td>
+                <td class="text-right">16d</td>
+                <td class="text-right">$147.18</td>
+                <td class="text-right">$147.89</td>
+                <td class="text-right">$149.79</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+1.29%</td>
+                <td class="text-right up-text">+0.37R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>OHI</strong> <span class="muted" style="font-size:11px;">Omega Healthcare Inves</span></td>
+                <td class="muted">Real Estate</td>
+                <td>2026-10-26</td>
+                <td>2026-11-16</td>
+                <td class="text-right">16d</td>
+                <td class="text-right">$46.42</td>
+                <td class="text-right">$46.34</td>
+                <td class="text-right">$47.08</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+1.60%</td>
+                <td class="text-right up-text">+0.45R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>FIVE</strong> <span class="muted" style="font-size:11px;">Five Below, Inc.</span></td>
+                <td class="muted">Consumer Cyclical</td>
+                <td>2026-10-26</td>
+                <td>2026-11-16</td>
+                <td class="text-right">16d</td>
+                <td class="text-right">$226.79</td>
+                <td class="text-right">$227.19</td>
+                <td class="text-right">$241.56</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+6.33%</td>
+                <td class="text-right up-text">+1.67R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>VICI</strong> <span class="muted" style="font-size:11px;">VICI Properties Inc.</span></td>
+                <td class="muted">Real Estate</td>
+                <td>2026-10-26</td>
+                <td>2026-11-16</td>
+                <td class="text-right">16d</td>
+                <td class="text-right">$24.04</td>
+                <td class="text-right">$24.10</td>
+                <td class="text-right">$24.85</td>
+                <td><span class="pill pill-b1">B_RUNAWAY</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+3.11%</td>
+                <td class="text-right up-text">+0.45R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>HBAN</strong> <span class="muted" style="font-size:11px;">Huntington Bancshares </span></td>
+                <td class="muted">Financial Services</td>
+                <td>2026-10-26</td>
+                <td>2026-11-16</td>
+                <td class="text-right">16d</td>
+                <td class="text-right">$15.82</td>
+                <td class="text-right">$15.85</td>
+                <td class="text-right">$15.63</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right down-text">-1.39%</td>
+                <td class="text-right down-text">-0.39R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>USB</strong> <span class="muted" style="font-size:11px;">U.S. Bancorp</span></td>
+                <td class="muted">Financial Services</td>
+                <td>2026-10-26</td>
+                <td>2026-11-16</td>
+                <td class="text-right">16d</td>
+                <td class="text-right">$60.02</td>
+                <td class="text-right">$60.08</td>
+                <td class="text-right">$60.43</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+0.58%</td>
+                <td class="text-right up-text">+0.17R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>BRX</strong> <span class="muted" style="font-size:11px;">Brixmor Property Group</span></td>
+                <td class="muted">Real Estate</td>
+                <td>2026-10-23</td>
+                <td>2026-11-13</td>
+                <td class="text-right">16d</td>
+                <td class="text-right">$28.26</td>
+                <td class="text-right">$28.37</td>
+                <td class="text-right">$30.30</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+6.78%</td>
+                <td class="text-right up-text">+2.01R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>LIN</strong> <span class="muted" style="font-size:11px;">Linde plc</span></td>
+                <td class="muted">Basic Materials</td>
+                <td>2026-10-23</td>
+                <td>2026-11-13</td>
+                <td class="text-right">16d</td>
+                <td class="text-right">$510.36</td>
+                <td class="text-right">$511.25</td>
+                <td class="text-right">$526.06</td>
+                <td><span class="pill pill-a">A_RETEST</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+2.90%</td>
+                <td class="text-right up-text">+0.83R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>COLD</strong> <span class="muted" style="font-size:11px;">Americold Realty Trust</span></td>
+                <td class="muted">Real Estate</td>
+                <td>2026-10-26</td>
+                <td>2026-11-13</td>
+                <td class="text-right">15d</td>
+                <td class="text-right">$14.47</td>
+                <td class="text-right">$14.51</td>
+                <td class="text-right">$16.40</td>
+                <td><span class="pill pill-b1">B_RUNAWAY</span></td>
+                <td class="muted">+3R Profit Target</td>
+                <td class="text-right up-text">+13.03%</td>
+                <td class="text-right up-text">+1.25R</td>
+              </tr>
+            
+              <tr>
+                <td><strong>MDT</strong> <span class="muted" style="font-size:11px;">Medtronic plc</span></td>
+                <td class="muted">Healthcare</td>
+                <td>2026-10-23</td>
+                <td>2026-11-13</td>
+                <td class="text-right">16d</td>
+                <td class="text-right">$96.59</td>
+                <td class="text-right">$96.83</td>
+                <td class="text-right">$102.86</td>
+                <td><span class="pill pill-b1">B_RUNAWAY</span></td>
+                <td class="muted">15d Time Exit</td>
+                <td class="text-right up-text">+6.23%</td>
+                <td class="text-right up-text">+0.88R</td>
+              </tr>
+            
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="muted" style="font-size:12px; text-align:center; margin-top:1.5rem;">
+      Generated by Alpha Desk Backtest Engine · Data source: Yahoo Finance 1-Year Daily OHLCV (992 liquid US tickers) · Past performance is not indicative of future results.
+    </p>
+  </div>
+</body>
+</html>

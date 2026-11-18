@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.jbaek.alpha-desk.universe</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/jbaek/Documents/AlphaDesk</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/bin/node</string>
+		<string>/Users/jbaek/Documents/AlphaDesk/node_modules/tsx/dist/cli.mjs</string>
+		<string>/Users/jbaek/Documents/AlphaDesk/scripts/run-daily-universe.ts</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>/Users/jbaek</string>
+		<key>PATH</key>
+		<string>/usr/local/bin:/usr/bin:/bin</string>
+		<key>NODE_ENV</key>
+		<string>production</string>
+		<key>TZ</key>
+		<string>America/New_York</string>
+	</dict>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>7</integer>
+		<key>Minute</key>
+		<integer>0</integer>
+	</dict>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>TimeOut</key>
+	<integer>3600</integer>
+	<key>Nice</key>
+	<integer>10</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+	<key>StandardOutPath</key>
+	<string>/Users/jbaek/Library/Logs/AlphaDesk/universe-stdout.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/jbaek/Library/Logs/AlphaDesk/universe-stderr.log</string>
+</dict>
+</plist>
