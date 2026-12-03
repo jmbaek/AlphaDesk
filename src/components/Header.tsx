@@ -14,6 +14,7 @@ const LINKS = [
   { href: "/compare", label: "Compare" },
   { href: "/earnings", label: "Earnings" },
   { href: "/strategy", label: "Strategy" },
+  { href: "/bond-etf", label: "Bond ETF" },
 ];
 
 export function Header() {
