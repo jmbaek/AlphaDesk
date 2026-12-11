@@ -10,7 +10,7 @@ cd "$ROOT"
 export HOME="/Users/jbaek"
 export PATH="/usr/local/bin:/usr/bin:/bin"
 export NODE_ENV="production"
-export PORT="3001"
+export PORT="3847"
 
 # Prefer launching Node directly from launchd. This script is for
 # manual starts and for copies under ~/Library/Application Support.
@@ -30,4 +30,4 @@ if [[ ! -d "$ROOT/.next" ]]; then
   exit 1
 fi
 
-exec "$NODE" "$NEXT_BIN" start -H 0.0.0.0 -p 3001
+exec "$NODE" "$NEXT_BIN" start -H 0.0.0.0 -p 3847

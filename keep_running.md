@@ -4,7 +4,7 @@ Alpha Desk is installed as a macOS **LaunchAgent** so it stays up without an ope
 
 ## What was set up
 
-- Production server: `next start` on port **3001**, bound to `0.0.0.0` (this Mac and LAN).
+- Production server: `next start` on port **3847**, bound to `0.0.0.0` (this Mac and LAN).
 - LaunchAgent label: `com.jbaek.alpha-desk`
 - Job file in the repo: `scripts/com.jbaek.alpha-desk.plist`
 - Installed copy: `~/Library/LaunchAgents/com.jbaek.alpha-desk.plist`
@@ -16,8 +16,8 @@ macOS would not let launchd execute a shell script from `Documents` (`Operation 
 
 ## Open the app
 
-- Local: [http://localhost:3001](http://localhost:3001)
-- LAN: `http://<this-Mac’s-IP>:3001`
+- Local: [http://localhost:3847](http://localhost:3847)
+- LAN: `http://<this-Mac’s-IP>:3847`
 
 ## After you change code
 
@@ -29,7 +29,7 @@ The LaunchAgent serves the last **production build**. Dev-mode `npm run dev` is 
 
 That runs `npm run build`, then `launchctl kickstart -k` to bounce the job.
 
-Do not leave `npm run dev` on port 3001 at the same time. The agent needs that port.
+Do not leave `npm run dev` on port 3847 at the same time. The agent needs that port.
 
 ## Logs
 
@@ -40,11 +40,11 @@ Do not leave `npm run dev` on port 3001 at the same time. The agent needs that p
 
 ```bash
 launchctl print gui/$(id -u)/com.jbaek.alpha-desk | grep "state ="
-lsof -nP -iTCP:3001 -sTCP:LISTEN
-curl -sS -o /dev/null -w "%{http_code}\n" http://127.0.0.1:3001/
+lsof -nP -iTCP:3847 -sTCP:LISTEN
+curl -sS -o /dev/null -w "%{http_code}\n" http://127.0.0.1:3847/
 ```
 
-You want `job state = running`, a listener on 3001, and HTTP `200`.
+You want `job state = running`, a listener on 3847, and HTTP `200`.
 
 ## Reinstall / stop / start
 

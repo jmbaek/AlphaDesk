@@ -14,7 +14,7 @@
 		<string>-H</string>
 		<string>0.0.0.0</string>
 		<string>-p</string>
-		<string>3001</string>
+		<string>3847</string>
 	</array>
 	<key>EnvironmentVariables</key>
 	<dict>
@@ -25,7 +25,7 @@
 		<key>NODE_ENV</key>
 		<string>production</string>
 		<key>PORT</key>
-		<string>3001</string>
+		<string>3847</string>
 	</dict>
 	<key>RunAtLoad</key>
 	<true/>

@@ -4,9 +4,9 @@
   "private": true,
   "description": "Personal local investment analyzer with Quant ratings, screeners, and portfolio tools.",
   "scripts": {
-    "dev": "next dev -p 3001",
+    "dev": "next dev -p 3847",
     "build": "next build",
-    "start": "next start -p 3001",
+    "start": "next start -p 3847",
     "lint": "eslint",
     "universe:daily": "tsx scripts/run-daily-universe.ts"
   },

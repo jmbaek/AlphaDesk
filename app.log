@@ -1,0 +1,197 @@
+
+> alpha-desk@0.1.0 dev
+> next dev -p 3001
+
+▲ Next.js 16.3.5 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://192.168.86.29:3001
+✓ Ready in 297ms
+✓ Running next.config.ts took 95ms
+
+screener:day_gainers failed (attempt 1/2): Failed Yahoo Schema validation
+screener:most_actives failed (attempt 1/2): Failed Yahoo Schema validation
+screener:day_losers failed (attempt 1/2): Failed Yahoo Schema validation
+screener:day_gainers failed (attempt 2/2): Failed Yahoo Schema validation
+Live fetch failed for screener:day_gainers:10; using last saved copy. Error [FailedYahooValidationError]: Failed Yahoo Schema validation
+    at async withTimeout (src/lib/yahoo.ts:65:12)
+    at async withRetry (src/lib/yahoo.ts:80:14)
+    at async (src/lib/yahoo.ts:38:21)
+    at async settled (src/lib/market.ts:55:12)
+    at async getMarketPayload (src/lib/market.ts:67:5)
+    at async HomePage (src/app/page.tsx:12:12)
+  63 |   let timer: ReturnType<typeof setTimeout> | undefined;
+  64 |   try {
+> 65 |     return await Promise.race([
+     |            ^
+  66 |       fn(),
+  67 |       new Promise<never>((_, reject) => {
+  68 |         timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms); {
+  result: {
+    id: 'ec5bebb9-b7b2-4474-9e5c-3e258b61cbe6',
+    title: 'Day Gainers',
+    description: 'Discover the equities with the greatest gains in the trading day.',
+    canonicalName: 'DAY_GAINERS',
+    criteriaMeta: {
+      size: 10,
+      offset: 0,
+      sortField: 'percentchange',
+      sortType: 'DESC',
+      quoteType: 'EQUITY',
+      includeFields: [Array],
+      criteria: [Array],
+      topOperator: 'AND'
+    },
+    rawCriteria: '{"offset":0,"size":10,"sortField":"percentchange","sortType":"DESC","quoteType":"EQUITY","query":{"operator":"AND","operands":[{"operator":"GT","operands":["percentchange",3.0]},{"operator":"eq","operands":["region","us"]},{"operator":"or","operands":[{"operator":"BTWN","operands":["intradaymarketcap",2000000000,10000000000]},{"operator":"BTWN","operands":["intradaymarketcap",10000000000,100000000000]},{"operator":"GT","operands":["intradaymarketcap",100000000000]}]},{"operator":"gte","operands":["intradayprice",5]},{"operator":"gt","operands":["dayvolume",15000]},{"operator":"must_not","operands":[{"operator":"eq","operands":["exchange","PNK"]},{"operator":"eq","operands":["exchange","OQB"]},{"operator":"eq","operands":["exchange","OQX"]},{"operator":"eq","operands":["exchange","OEM"]},{"operator":"eq","operands":["exchange","OGM"]},{"operator":"eq","operands":["exchange","XXX"]},{"operator":"eq","operands":["exchange","OBB"]}]}]}}',
+    start: 0,
+    count: 10,
+    total: 222,
+    quotes: [
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object]
+    ],
+    useRecords: false,
+    predefinedScr: true,
+    versionId: 12,
+    creationDate: 1473796102800,
+    lastUpdated: 1747134042853,
+    isPremium: false,
+    iconUrl: 'https://s.yimg.com/cv/apiv2/fin/img/assets/predefined_screeners/trendingUp.png'
+  },
+  errors: [
+    {
+      instancePath: '',
+      schemaPath: '#/definitions/ScreenerResult',
+      message: 'should match some schema in oneOf',
+      params: [Object],
+      data: [Object],
+      subErrors: [Array]
+    }
+  ]
+}
+screener:most_actives failed (attempt 2/2): Failed Yahoo Schema validation
+Live fetch failed for screener:most_actives:10; using last saved copy. Error [FailedYahooValidationError]: Failed Yahoo Schema validation
+    at async withTimeout (src/lib/yahoo.ts:65:12)
+    at async withRetry (src/lib/yahoo.ts:80:14)
+    at async (src/lib/yahoo.ts:38:21)
+    at async settled (src/lib/market.ts:55:12)
+    at async getMarketPayload (src/lib/market.ts:67:5)
+    at async HomePage (src/app/page.tsx:12:12)
+  63 |   let timer: ReturnType<typeof setTimeout> | undefined;
+  64 |   try {
+> 65 |     return await Promise.race([
+     |            ^
+  66 |       fn(),
+  67 |       new Promise<never>((_, reject) => {
+  68 |         timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms); {
+  result: {
+    id: '437465ef-980e-4d8c-a860-de7cbfbab373',
+    title: 'Most Actives',
+    description: 'Discover the most traded equities in the trading day.',
+    canonicalName: 'MOST_ACTIVES',
+    criteriaMeta: {
+      size: 10,
+      offset: 0,
+      sortField: 'dayvolume',
+      sortType: 'DESC',
+      quoteType: 'EQUITY',
+      includeFields: [Array],
+      criteria: [Array],
+      topOperator: 'AND'
+    },
+    rawCriteria: '{"offset":0,"size":10,"sortField":"dayvolume","sortType":"DESC","quoteType":"EQUITY","query":{"operator":"AND","operands":[{"operator":"eq","operands":["region","us"]},{"operator":"or","operands":[{"operator":"BTWN","operands":["intradaymarketcap",2000000000,10000000000]},{"operator":"BTWN","operands":["intradaymarketcap",10000000000,100000000000]},{"operator":"GT","operands":["intradaymarketcap",100000000000]}]},{"operator":"gt","operands":["dayvolume",5000000]},{"operator":"must_not","operands":[{"operator":"eq","operands":["exchange","PNK"]},{"operator":"eq","operands":["exchange","OQB"]},{"operator":"eq","operands":["exchange","OQX"]},{"operator":"eq","operands":["exchange","OEM"]},{"operator":"eq","operands":["exchange","OGM"]},{"operator":"eq","operands":["exchange","XXX"]},{"operator":"eq","operands":["exchange","OBB"]}]}]}}',
+    start: 0,
+    count: 10,
+    total: 367,
+    quotes: [
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object]
+    ],
+    useRecords: false,
+    predefinedScr: true,
+    versionId: 10,
+    creationDate: 1473802561519,
+    lastUpdated: 1747133602605,
+    isPremium: false,
+    iconUrl: 'https://s.yimg.com/cv/apiv2/fin/img/assets/predefined_screeners/analytics.png'
+  },
+  errors: [
+    {
+      instancePath: '',
+      schemaPath: '#/definitions/ScreenerResult',
+      message: 'should match some schema in oneOf',
+      params: [Object],
+      data: [Object],
+      subErrors: [Array]
+    }
+  ]
+}
+screener:day_losers failed (attempt 2/2): Failed Yahoo Schema validation
+Live fetch failed for screener:day_losers:10; using last saved copy. Error [FailedYahooValidationError]: Failed Yahoo Schema validation
+    at async withTimeout (src/lib/yahoo.ts:65:12)
+    at async withRetry (src/lib/yahoo.ts:80:14)
+    at async (src/lib/yahoo.ts:38:21)
+    at async settled (src/lib/market.ts:55:12)
+    at async getMarketPayload (src/lib/market.ts:67:5)
+    at async HomePage (src/app/page.tsx:12:12)
+  63 |   let timer: ReturnType<typeof setTimeout> | undefined;
+  64 |   try {
+> 65 |     return await Promise.race([
+     |            ^
+  66 |       fn(),
+  67 |       new Promise<never>((_, reject) => {
+  68 |         timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms); {
+  result: {
+    id: '8ecefa87-a8b0-434a-9b39-e061a0baef9b',
+    title: 'Day Losers',
+    description: 'Discover the equities with the greatest losses in the trading day.',
+    canonicalName: 'DAY_LOSERS',
+    criteriaMeta: {
+      size: 10,
+      offset: 0,
+      sortField: 'percentchange',
+      sortType: 'ASC',
+      quoteType: 'EQUITY',
+      includeFields: [Array],
+      criteria: [Array],
+      topOperator: 'AND'
+    },
+    rawCriteria: '{"offset":0,"size":10,"sortField":"percentchange","sortType":"ASC","quoteType":"EQUITY","query":{"operator":"AND","operands":[{"operator":"LT","operands":["percentchange",-2.5]},{"operator":"eq","operands":["region","us"]},{"operator":"or","operands":[{"operator":"BTWN","operands":["intradaymarketcap",2000000000,10000000000]},{"operator":"BTWN","operands":["intradaymarketcap",10000000000,100000000000]},{"operator":"GT","operands":["intradaymarketcap",100000000000]}]},{"operator":"gte","operands":["intradayprice",5]},{"operator":"gt","operands":["dayvolume",20000]},{"operator":"must_not","operands":[{"operator":"eq","operands":["exchange","PNK"]},{"operator":"eq","operands":["exchange","OQB"]},{"operator":"eq","operands":["exchange","OQX"]},{"operator":"eq","operands":["exchange","OEM"]},{"operator":"eq","operands":["exchange","OGM"]},{"operator":"eq","operands":["exchange","XXX"]},{"operator":"eq","operands":["exchange","OBB"]}]}]}}',
+    start: 0,
+    count: 10,
+    total: 183,
+    quotes: [
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object]
+    ],
+    useRecords: false,
+    predefinedScr: true,
+    versionId: 10,
+    creationDate: 1473801651414,
+    lastUpdated: 1747133840778,
+    isPremium: false,
+    iconUrl: 'https://s.yimg.com/cv/apiv2/fin/img/assets/predefined_screeners/trendingDown.png'
+  },
+  errors: [
+    {
+      instancePath: '',
+      schemaPath: '#/definitions/ScreenerResult',
+      message: 'should match some schema in oneOf',
+      params: [Object],
+      data: [Object],
+      subErrors: [Array]
+    }
+  ]
+}
+ GET / 200 in 3.5s (next.js: 207ms, application-code: 3.3s)
+ GET /api/search?q=c 200 in 562ms (next.js: 349ms, application-code: 212ms)
+ GET /api/search?q=ca 200 in 168ms (next.js: 5ms, application-code: 163ms)
+ GET /api/search?q=cal 200 in 142ms (next.js: 4ms, application-code: 138ms)

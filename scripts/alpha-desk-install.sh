@@ -27,7 +27,7 @@ launchctl kickstart -k "$DOMAIN/com.jbaek.alpha-desk"
 install_agent "com.jbaek.alpha-desk.universe"
 
 echo "Alpha Desk LaunchAgent loaded."
-echo "URL: http://localhost:3001"
+echo "URL: http://localhost:3847"
 echo "Daily universe score: 7:00 AM local time (com.jbaek.alpha-desk.universe)"
 echo "Snapshots: $ROOT/data/universe/"
 echo "Logs: $LOG_DIR"

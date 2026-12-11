@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3001](http://localhost:3001).
+Open [http://localhost:3847](http://localhost:3847).
 
 The first visit to **Screener** or **Top Rated** scores the universe in the background (several minutes). Rankings appear as names finish and are cached under `data/cache/` for 90 minutes.
 

@@ -9,7 +9,7 @@ This is a research helper, not investment advice. Ratings are relative to a ~1,0
 ## Architecture
 
 ```
-Browser (localhost:3001)
+Browser (localhost:3847)
         │
         ▼
 Next.js App Router
