@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publishing Alpha Desk to GitHub Pages — Technical Summary</title>
+  <style>
+    :root {
+      --navy: #102033;
+      --navy-2: #173049;
+      --paper: #f3efe6;
+      --card: #fffcf7;
+      --ink: #1c1915;
+      --muted: #6b6458;
+      --line: #ddd4c4;
+      --accent: #c45c26;
+      --up: #1b7a4e;
+      --down: #b42318;
+      --hold: #a16207;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "IBM Plex Sans", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .serif {
+      font-family: "Source Serif 4", Georgia, Cambria, serif;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 6px;
+      max-width: 860px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-pad {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--navy);
+      padding: 1rem 1.15rem;
+    }
+
+    .kpi-card.up { border-left-color: var(--up); }
+    .kpi-card.accent { border-left-color: var(--accent); }
+    .kpi-card.hold { border-left-color: var(--hold); }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .kpi-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 3px;
+      color: var(--ink);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+
+    .subcard {
+      background: #f9f6ef;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--navy);
+      padding: 1rem 1.15rem;
+    }
+
+    .subcard.accent { border-left-color: var(--accent); }
+    .subcard.up { border-left-color: var(--up); }
+    .subcard.hold { border-left-color: var(--hold); }
+
+    .subcard p,
+    .subcard li {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    ul, ol {
+      padding-left: 1.25rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    li strong {
+      color: var(--ink);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: #ece6da;
+      color: var(--navy);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    pre {
+      background: var(--navy);
+      color: #f4efe6;
+      padding: 1rem 1.2rem;
+      border-radius: 3px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      background: #f9f6ef;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eee6d8;
+      vertical-align: top;
+    }
+
+    tr:hover td {
+      background: #f7f1e6;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pill-new { background: rgba(27, 122, 78, 0.14); color: var(--up); }
+    .pill-mod { background: rgba(23, 48, 73, 0.12); color: var(--navy); }
+    .pill-ci  { background: rgba(196, 92, 38, 0.15); color: var(--accent); }
+
+    .callout {
+      background: #f9f6ef;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--up);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    a {
+      color: var(--navy);
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div>
+      <span class="badge">Deployment Architecture Summary · Dec 26, 2026</span>
+      <h1 class="serif">Publishing Alpha Desk to GitHub Pages</h1>
+      <p class="subtitle">
+        Summary of all architectural, build-pipeline, static-data, and CI/CD changes made to publish
+        <strong>Alpha Desk</strong> (Next.js 16.3.5 App Router) to GitHub Pages at
+        <a href="https://jmbaek.github.io/AlphaDesk/" target="_blank" rel="noopener noreferrer">https://jmbaek.github.io/AlphaDesk/</a>
+        while keeping the local full-server LaunchAgent (<code>http://localhost:3847</code>) intact.
+      </p>
+    </div>
+
+    <!-- KPI Summary Strip -->
+    <div class="kpi-grid">
+      <div class="kpi-card up">
+        <div class="kpi-label">Static Pages Generated</div>
+        <div class="kpi-val">1,068 Pages</div>
+        <div class="kpi-sub">11 app views + 1,055 pre-rendered <code>/stock/[symbol]</code> routes</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="kpi-label">GitHub Pages URL &amp; Base Path</div>
+        <div class="kpi-val">/AlphaDesk</div>
+        <div class="kpi-sub">Auto-resolved via <code>github.event.repository.name</code></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Static Market Snapshots</div>
+        <div class="kpi-val">6 JSON Feeds</div>
+        <div class="kpi-sub">Market, Screener, Earnings, News, Strategy &amp; Bond ETFs</div>
+      </div>
+      <div class="kpi-card hold">
+        <div class="kpi-label">Dual-Mode Compatibility</div>
+        <div class="kpi-val">100% Preserved</div>
+        <div class="kpi-sub">Local server on port <code>3847</code> continues using live Yahoo APIs</div>
+      </div>
+    </div>
+
+    <!-- Architecture Overview -->
+    <div class="callout">
+      <strong>Core Design — Dual-Mode Build Architecture:</strong>
+      GitHub Pages only serves static HTML/CSS/JS/JSON assets (no Node.js runtime, no live <code>/api/*</code> route handlers, and no server-side disk writes to <code>data/store.json</code>). Rather than stripping out Alpha Desk's live local backend, we introduced an environment-driven static export mode (<code>NEXT_PUBLIC_STATIC_EXPORT=1</code>) used by <code>npm run build:pages</code> and GitHub Actions. Normal <code>npm run build</code> and <code>scripts/alpha-desk-restart.sh</code> continue running the full dynamic Next.js server locally on port <code>3847</code>.
+    </div>
+
+    <!-- Key Challenges Solved -->
+    <div class="panel panel-pad">
+      <h2 class="serif">Key Technical Challenges Solved</h2>
+      <p class="subtitle" style="margin-bottom: 1rem;">
+        Every blocker that prevents a standard Next.js full-stack app from exporting cleanly to GitHub Pages was resolved:
+      </p>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>1. Server-Only API Routes &amp; <code>force-dynamic</code></h3>
+          <p>
+            Next.js <code>output: "export"</code> fails if <code>src/app/api/**/route.ts</code> contains <code>dynamic = "force-dynamic"</code> or <code>POST</code> handlers. Our build script (<code>scripts/build-pages.mjs</code>) temporarily moves <code>src/app/api</code> aside during static export and guarantees restoration in a <code>try/finally</code> block. The homepage (<code>src/app/page.tsx</code>) was converted to a client shell backed by <code>/api/market</code> locally and <code>market.json</code> on GitHub Pages.
+          </p>
+        </div>
+        <div class="subcard up">
+          <h3>2. Dynamic <code>/stock/[symbol]</code> Pre-Rendering</h3>
+          <p>
+            Static export requires <code>generateStaticParams()</code> on every dynamic route segment. We extracted the interactive UI into <code>src/components/StockDetailView.tsx</code> and turned <code>src/app/stock/[symbol]/page.tsx</code> into a thin Server Component exporting <code>generateStaticParams()</code> for all <strong>1,055</strong> universe stocks, major ETFs, and Bond ETFs.
+          </p>
+        </div>
+        <div class="subcard accent">
+          <h3>3. Repository Subpath &amp; Rename (<code>/AlphaDesk</code>)</h3>
+          <p>
+            When pushing to GitHub, the remote reported the repo moved from <code>Alpha_Desk</code> to <code>AlphaDesk</code>. We updated the git remote, configured <code>basePath</code> dynamically in GitHub Actions (<code>/${{ github.event.repository.name }}</code>), added a <code>withBasePath()</code> helper for static JSON and report links, and omitted redundant <code>assetPrefix</code> to avoid a Next.js 16 Turbopack <code>next/font/google</code> module resolution bug.
+          </p>
+        </div>
+        <div class="subcard hold">
+          <h3>4. Client-Side Data &amp; Browser Persistence</h3>
+          <p>
+            We added <code>src/lib/static-mode.ts</code> and routed all reads/writes through <code>fetchJson()</code> and <code>apiPost()</code>. On GitHub Pages, read queries transparently load pre-built <code>public/static-data/*.json</code> snapshots, while user mutations (<strong>Watchlist</strong>, <strong>Portfolio</strong>, <strong>Saved Screens</strong>, and <strong>Stock Notes</strong>) persist automatically in browser <code>localStorage</code>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- File-by-File Changes -->
+    <div class="panel">
+      <div class="panel-pad" style="border-bottom: 1px solid var(--line); padding-bottom: 0.9rem;">
+        <h2 class="serif">File-by-File Change Log</h2>
+        <p class="subtitle">All files created or modified to support GitHub Pages deployment.</p>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>File Path</th>
+              <th>Status</th>
+              <th>Role in GitHub Pages Setup</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>next.config.ts</code></td>
+              <td><span class="pill pill-mod">Modified</span></td>
+              <td>Enables <code>output: "export"</code>, <code>trailingSlash: true</code>, <code>basePath</code>, and <code>images: { unoptimized: true }</code> when <code>NEXT_PUBLIC_STATIC_EXPORT=1</code>. Preserves normal Node server config otherwise.</td>
+            </tr>
+            <tr>
+              <td><code>package.json</code></td>
+              <td><span class="pill pill-mod">Modified</span></td>
+              <td>Added <code>npm run data:static</code> (snapshot generator) and <code>npm run build:pages</code> (full static export pipeline).</td>
+            </tr>
+            <tr>
+              <td><code>.github/workflows/deploy-pages.yml</code></td>
+              <td><span class="pill pill-ci">New CI/CD</span></td>
+              <td>GitHub Actions workflow deploying <code>./out</code> via <code>actions/configure-pages@v5</code>, <code>upload-pages-artifact@v3</code>, and <code>deploy-pages@v4</code> on push to <code>main</code>, manual trigger, and Mon–Fri <code>12:30 UTC</code> schedule.</td>
+            </tr>
+            <tr>
+              <td><code>scripts/generate-static-data.ts</code></td>
+              <td><span class="pill pill-new">Created</span></td>
+              <td>Generates fresh snapshots in <code>public/static-data/</code> (<code>market.json</code>, <code>screener.json</code>, <code>earnings.json</code>, <code>news.json</code>, <code>strategy.json</code>, <code>bond-etf.json</code>) with graceful fallback to committed baselines in CI.</td>
+            </tr>
+            <tr>
+              <td><code>scripts/build-pages.mjs</code></td>
+              <td><span class="pill pill-new">Created</span></td>
+              <td>Orchestrates static data generation, temporarily excludes <code>src/app/api</code>, runs Next.js static export with <code>basePath="/AlphaDesk"</code>, writes <code>out/.nojekyll</code> (so Jekyll doesn't hide <code>_next/</code>), and restores <code>src/app/api</code>.</td>
+            </tr>
+            <tr>
+              <td><code>src/lib/static-mode.ts</code></td>
+              <td><span class="pill pill-new">Created</span></td>
+              <td>Provides <code>IS_STATIC</code>, <code>withBasePath()</code>, static JSON loader, and client-side emulation of all <code>/api/*</code> endpoints backed by <code>public/static-data/*.json</code> and browser <code>localStorage</code>.</td>
+            </tr>
+            <tr>
+              <td><code>src/lib/fetch-json.ts</code></td>
+              <td><span class="pill pill-mod">Modified</span></td>
+              <td>Routes <code>fetchJson()</code> to <code>handleStaticApi()</code> when <code>IS_STATIC</code> is enabled and exports a unified <code>apiPost()</code> helper for mutations.</td>
+            </tr>
+            <tr>
+              <td><code>src/app/page.tsx</code> &amp;<br /><code>src/app/api/market/route.ts</code></td>
+              <td><span class="pill pill-mod">Modified</span> / <span class="pill pill-new">Created</span></td>
+              <td>Replaced <code>force-dynamic</code> Server Component homepage with a static-compatible Client Component fetching <code>/api/market</code> (live locally, <code>market.json</code> on GitHub Pages).</td>
+            </tr>
+            <tr>
+              <td><code>src/app/stock/[symbol]/page.tsx</code> &amp;<br /><code>src/components/StockDetailView.tsx</code></td>
+              <td><span class="pill pill-mod">Modified</span> / <span class="pill pill-new">Created</span></td>
+              <td>Split dynamic stock route so the Server Component exports <code>generateStaticParams()</code> for 1,055 symbols while <code>StockDetailView</code> handles client rendering and <code>localStorage</code> notes.</td>
+            </tr>
+            <tr>
+              <td><code>src/lib/types.ts</code></td>
+              <td><span class="pill pill-mod">Modified</span></td>
+              <td>Centralized shared interfaces (<code>StrategyCandidate</code>, <code>RegimeStatus</code>, <code>BondLiveQuote</code>, <code>TreasuryRate</code>) so pages never import types from excluded <code>src/app/api/*</code> routes during static export.</td>
+            </tr>
+            <tr>
+              <td><code>src/app/watchlist/page.tsx</code>,<br /><code>src/app/portfolio/page.tsx</code>,<br /><code>src/app/screener/page.tsx</code>,<br /><code>src/components/WatchlistButton.tsx</code></td>
+              <td><span class="pill pill-mod">Modified</span></td>
+              <td>Switched raw <code>fetch("/api/...", { method: "POST" })</code> calls to <code>apiPost()</code> so Watchlist, Portfolio, and Saved Screens work seamlessly in both local server and GitHub Pages modes.</td>
+            </tr>
+            <tr>
+              <td><code>src/app/strategy/page.tsx</code>,<br /><code>src/app/bond-etf/page.tsx</code>,<br /><code>src/components/PriceChart.tsx</code></td>
+              <td><span class="pill pill-mod">Modified</span></td>
+              <td>Updated type imports to <code>@/lib/types</code>, wrapped <code>DT_BRS_Backtest_1Y_Report.html</code> link with <code>withBasePath()</code>, and skipped intraday <code>chartOnly</code> API fetches in static mode.</td>
+            </tr>
+            <tr>
+              <td><code>public/static-data/*.json</code></td>
+              <td><span class="pill pill-new">Created</span></td>
+              <td>Committed baseline market snapshots (6 JSON files) ensuring GitHub Pages always deploys populated data even if Yahoo Finance rate-limits CI runners.</td>
+            </tr>
+            <tr>
+              <td><code>.gitignore</code></td>
+              <td><span class="pill pill-mod">Modified</span></td>
+              <td>Added <code>/.next-pages-api-backup/</code> alongside <code>/out/</code> and <code>/data/cache/</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- How Every Page Works on GitHub Pages -->
+    <div class="panel">
+      <div class="panel-pad" style="border-bottom: 1px solid var(--line); padding-bottom: 0.9rem;">
+        <h2 class="serif">How Each Tab Works on GitHub Pages</h2>
+        <p class="subtitle">Data source and interactive behavior in the static deployment.</p>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Tab / Route</th>
+              <th>Static Data Source</th>
+              <th>Interactive Features on GitHub Pages</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Market</strong> (<code>/</code>)</td>
+              <td><code>static-data/market.json</code></td>
+              <td>Indices strip, interactive Sector Heatmap, Top Quant, Watchlist, Gainers, Losers, Most Actives, Top Value &amp; Top Dividend tables.</td>
+            </tr>
+            <tr>
+              <td><strong>News</strong> (<code>/news/</code>)</td>
+              <td><code>static-data/news.json</code></td>
+              <td>Sector-by-sector summaries, headlines, and ticker links refreshed on each GitHub Actions build.</td>
+            </tr>
+            <tr>
+              <td><strong>Screener</strong> (<code>/screener/</code>)</td>
+              <td><code>static-data/screener.json</code></td>
+              <td>Full ~1,000-stock ranked universe filtered and sorted in memory; saved screens persisted in <code>localStorage</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Top Rated</strong> (<code>/top/</code>)</td>
+              <td><code>static-data/screener.json</code></td>
+              <td>Curated slices (Top Quant, Top Value, Top Growth, Top Tech, Dividend Quality, Smaller Caps).</td>
+            </tr>
+            <tr>
+              <td><strong>Watchlist</strong> (<code>/watchlist/</code>)</td>
+              <td><code>screener.json</code> + <code>localStorage</code></td>
+              <td>Pre-seeded with the Core 10 list; adding/removing tickers persists in the visitor's browser.</td>
+            </tr>
+            <tr>
+              <td><strong>Portfolio</strong> (<code>/portfolio/</code>)</td>
+              <td><code>screener.json</code> + <code>localStorage</code></td>
+              <td>Add/remove holdings in browser storage with live client-side Market Value, P&amp;L, Sector Mix, and Quant Health Score.</td>
+            </tr>
+            <tr>
+              <td><strong>Compare</strong> (<code>/compare/</code>)</td>
+              <td><code>static-data/screener.json</code></td>
+              <td>Side-by-side comparison of up to 6 tickers from the ranked universe with sortable metric rows.</td>
+            </tr>
+            <tr>
+              <td><strong>Earnings</strong> (<code>/earnings/</code>)</td>
+              <td><code>static-data/earnings.json</code></td>
+              <td>Instant switching between <em>This Week</em> and <em>Watchlist &amp; Portfolio</em> plus search and column sorting.</td>
+            </tr>
+            <tr>
+              <td><strong>Strategy</strong> (<code>/strategy/</code>)</td>
+              <td><code>static-data/strategy.json</code></td>
+              <td>Interactive DT-BRS SVG Blueprint, Risk Calculator, Target Screener with filters, and link to <code>DT_BRS_Backtest_1Y_Report.html</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Bond ETF</strong> (<code>/bond-etf/</code>)</td>
+              <td><code>static-data/bond-etf.json</code></td>
+              <td>Live-snapshotted prices, sparklines, Treasury yield curve, Duration vs. Yield scatter plot, and Tax-Equivalent Yield / Model Sleeve Calculator.</td>
+            </tr>
+            <tr>
+              <td><strong>Stock Detail</strong> (<code>/stock/[symbol]/</code>)</td>
+              <td><code>screener.json</code> + <code>localStorage</code></td>
+              <td>Pre-rendered for 1,055 tickers with Quant factor grades, sector peers, auto-generated analyst memo, watchlist toggle, and personal notes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Verification & GitHub Steps -->
+    <div class="panel panel-pad">
+      <h2 class="serif">Verification &amp; Deployment Workflow</h2>
+      <div class="grid-2" style="margin-top: 0.75rem;">
+        <div class="subcard up">
+          <h3>Verified Build &amp; Git Sync</h3>
+          <ul>
+            <li><strong>Static Export Verified:</strong> <code>npm run build:pages</code> generated <strong>1,068</strong> static pages into <code>./out</code> with <code>/AlphaDesk/_next/static/...</code> asset paths and <code>out/.nojekyll</code>.</li>
+            <li><strong>Local Server Preserved:</strong> Rebuilt and restarted LaunchAgent on port <code>3847</code> (<code>/</code> &rarr; HTTP 200, <code>/api/market</code> &rarr; HTTP 200).</li>
+            <li><strong>Pushed to GitHub:</strong> Synced remote to <code>https://github.com/jmbaek/AlphaDesk.git</code> and pushed commits <code>6a73467</code> and <code>8773112</code> to <code>main</code>.</li>
+          </ul>
+        </div>
+        <div class="subcard accent">
+          <h3>GitHub Repository Setting &amp; Commands</h3>
+          <ol>
+            <li>Open <strong>Settings &rarr; Pages &rarr; Build and deployment</strong> on <a href="https://github.com/jmbaek/AlphaDesk/settings/pages" target="_blank" rel="noopener noreferrer">github.com/jmbaek/AlphaDesk/settings/pages</a>.</li>
+            <li>Set <strong>Source</strong> to <strong>GitHub Actions</strong>.</li>
+            <li>Wait for <em>Deploy Alpha Desk to GitHub Pages</em> in the <strong>Actions</strong> tab to complete, then visit <strong>https://jmbaek.github.io/AlphaDesk/</strong>.</li>
+          </ol>
+          <pre># Local static export test
+npm run build:pages
+
+# Local production server rebuild (port 3847)
+./scripts/alpha-desk-restart.sh</pre>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div>Alpha Desk · GitHub Pages Deployment Summary (<code>publish_github_pages.html</code>)</div>
+      <div>Repository: <code>https://github.com/jmbaek/AlphaDesk.git</code> · Commit <code>8773112</code></div>
+    </footer>
+  </div>
+</body>
+</html>

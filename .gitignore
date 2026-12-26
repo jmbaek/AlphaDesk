@@ -41,9 +41,4 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local market cache, personal portfolios, and daily universe snapshots
-/data/*.json
-/data/cache/
-/data/universe/*.json
-!/data/.gitkeep
-!/data/universe/.gitkeep
+# local data directory is tracked in git per user preference

@@ -1,0 +1,107 @@
+{
+  "watchlists": [
+    {
+      "id": "default",
+      "name": "Core",
+      "symbols": [
+        "AAPL",
+        "MSFT",
+        "NVDA",
+        "GOOGL",
+        "AMZN",
+        "META",
+        "LLY",
+        "CEG",
+        "BE",
+        "GS",
+        "AMD",
+        "IONQ",
+        "TSLA",
+        "MU",
+        "LEN",
+        "MRVL",
+        "SNDK",
+        "GLD",
+        "TLT",
+        "CRDO",
+        "SPCX"
+      ]
+    }
+  ],
+  "portfolios": [
+    {
+      "id": "default",
+      "name": "Personal",
+      "holdings": [
+        {
+          "symbol": "NVDA",
+          "shares": 100,
+          "costBasis": 0,
+          "purchasedAt": "2026-09-21",
+          "notes": "",
+          "id": "d0baa61d-27a3-4ed8-b561-92ec92ea211b"
+        },
+        {
+          "symbol": "TSLA",
+          "shares": 100,
+          "costBasis": 0,
+          "purchasedAt": "2026-09-21",
+          "notes": "",
+          "id": "adc32ec1-55e7-4700-aba3-1ff89c6a0f23"
+        },
+        {
+          "symbol": "PLTR",
+          "shares": 100,
+          "costBasis": 0,
+          "purchasedAt": "2026-09-21",
+          "notes": "",
+          "id": "0ced1993-e505-4b0a-8dc7-0af8c9b6b0ca"
+        },
+        {
+          "symbol": "SPCX",
+          "shares": 100,
+          "costBasis": 0,
+          "purchasedAt": "2026-09-21",
+          "notes": "",
+          "id": "e5f438b6-82ae-4510-86c1-d8977fe509e3"
+        },
+        {
+          "symbol": "IONQ",
+          "shares": 100,
+          "costBasis": 0,
+          "purchasedAt": "2026-09-21",
+          "notes": "",
+          "id": "c8562449-6693-4da0-ab69-bd77bad79d7a"
+        }
+      ]
+    }
+  ],
+  "notes": [],
+  "screens": [
+    {
+      "id": "bec29e03-736a-492f-a954-1e26c2f2fa65",
+      "name": "My screen",
+      "filters": {
+        "query": "MRVL",
+        "sectors": [],
+        "ratings": [],
+        "minDividendYield": null,
+        "maxPe": null,
+        "minGrade": {}
+      }
+    },
+    {
+      "id": "5cc3be48-1f17-4ec6-8ced-4439a6504376",
+      "name": "My screen",
+      "filters": {
+        "query": "MRVL",
+        "sectors": [],
+        "ratings": [],
+        "minDividendYield": null,
+        "maxPe": null,
+        "minGrade": {}
+      }
+    }
+  ],
+  "alerts": []
+}
