@@ -7,7 +7,7 @@ const API_DIR = path.join(ROOT, "src", "app", "api");
 const API_BACKUP = path.join(ROOT, ".next-pages-api-backup");
 const OUT_DIR = path.join(ROOT, "out");
 const skipData = process.argv.includes("--skip-data");
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/Alpha_Desk";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/AlphaDesk";
 
 function run(cmd, env = {}) {
   execSync(cmd, {

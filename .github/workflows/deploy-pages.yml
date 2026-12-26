@@ -41,7 +41,7 @@ jobs:
 
       - name: Build static export for GitHub Pages
         env:
-          NEXT_PUBLIC_BASE_PATH: /Alpha_Desk
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
         run: npm run build:pages
 
       - name: Upload Pages artifact
