@@ -12,7 +12,7 @@ import {
   formatPrice,
   signedClass,
 } from "@/lib/format";
-import type { BondLiveQuote, TreasuryRate } from "@/app/api/bond-etf/route";
+import type { BondLiveQuote, TreasuryRate } from "@/lib/types";
 
 type RoleKey = "all" | "core" | "safety" | "income" | "diversifier";
 type AccountFilter = "all" | "tax-advantaged" | "taxable";

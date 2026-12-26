@@ -1,18 +1,42 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { MarketTables } from "@/components/MarketTables";
 import { SectorHeatmap } from "@/components/SectorHeatmap";
+import { fetchJson } from "@/lib/fetch-json";
 import { formatDateTime, formatPercent, formatPrice, signedClass } from "@/lib/format";
-import { getMarketPayload } from "@/lib/market";
+import type { MarketPayload } from "@/lib/market";
 
-export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export default function HomePage() {
+  const [data, setData] = useState<MarketPayload | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-export default async function HomePage() {
-  let data: Awaited<ReturnType<typeof getMarketPayload>>;
-  try {
-    data = await getMarketPayload();
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to load market data";
-    return <div className="mx-auto max-w-[1320px] px-6 py-10 text-[var(--down)]">{message}</div>;
+  useEffect(() => {
+    let cancelled = false;
+    fetchJson<MarketPayload>("/api/market", undefined, 45000)
+      .then((payload) => {
+        if (!cancelled) setData(payload);
+      })
+      .catch((err: unknown) => {
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : "Failed to load market data");
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  if (error) {
+    return <div className="mx-auto max-w-[1320px] px-6 py-10 text-[var(--down)]">{error}</div>;
+  }
+
+  if (!data) {
+    return (
+      <div className="mx-auto max-w-[1320px] px-6 py-10 text-sm muted">
+        Loading market desk…
+      </div>
+    );
   }
 
   return (
@@ -21,7 +45,7 @@ export default async function HomePage() {
         <div>
           <h1 className="serif text-3xl">Market</h1>
           <p className="mt-1 text-sm muted">
-            Local research desk with Quant ratings, dividend grades, and your own notes.
+            Research desk with Quant ratings, dividend grades, and your own notes.
             {data.universeUpdatedAt
               ? ` Quant lists as of ${formatDateTime(data.universeUpdatedAt)}.`
               : ""}

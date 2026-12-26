@@ -7,7 +7,7 @@ import { Sparkline } from "@/components/Sparkline";
 import { SortTh, useTableSort } from "@/components/SortTh";
 import { formatPercent, formatPrice, formatRatio, signedClass } from "@/lib/format";
 import type { QuantResult, QuantRating } from "@/lib/types";
-import { fetchJson } from "@/lib/fetch-json";
+import { apiPost, fetchJson } from "@/lib/fetch-json";
 
 interface WatchRow {
   symbol: string;
@@ -56,32 +56,22 @@ export default function WatchlistPage() {
 
   async function add() {
     setError(null);
-    const response = await fetch("/api/watchlist", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "add", symbol, watchlistId: current?.id }),
-    });
-    let payload: { error?: string } = {};
     try {
-      payload = await response.json();
-    } catch {
-      // ignore
+      await apiPost("/api/watchlist", { action: "add", symbol, watchlistId: current?.id });
+      setSymbol("");
+      await reload();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not add symbol");
     }
-    if (!response.ok) {
-      setError(payload.error || `Could not add symbol (${response.status})`);
-      return;
-    }
-    setSymbol("");
-    await reload();
   }
 
   async function remove(ticker: string) {
-    await fetch("/api/watchlist", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "remove", symbol: ticker, watchlistId: current?.id }),
-    });
-    await reload();
+    try {
+      await apiPost("/api/watchlist", { action: "remove", symbol: ticker, watchlistId: current?.id });
+      await reload();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not remove symbol");
+    }
   }
 
   return (

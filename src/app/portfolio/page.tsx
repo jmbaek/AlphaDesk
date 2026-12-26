@@ -11,7 +11,7 @@ import {
   signedClass,
 } from "@/lib/format";
 import type { QuantResult, QuantRating } from "@/lib/types";
-import { fetchJson } from "@/lib/fetch-json";
+import { apiPost, fetchJson } from "@/lib/fetch-json";
 
 interface HoldingRow {
   id: string;
@@ -57,39 +57,29 @@ export default function PortfolioPage() {
 
   async function add() {
     setError(null);
-    const response = await fetch("/api/portfolio", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    try {
+      await apiPost("/api/portfolio", {
         action: "add",
         symbol,
         shares,
         costBasis: cost,
-      }),
-    });
-    let payload: { error?: string } = {};
-    try {
-      payload = await response.json();
-    } catch {
-      // ignore
+      });
+      setSymbol("");
+      setShares("");
+      setCost("");
+      await reload();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not add holding");
     }
-    if (!response.ok) {
-      setError(payload.error || `Could not add holding (${response.status})`);
-      return;
-    }
-    setSymbol("");
-    setShares("");
-    setCost("");
-    await reload();
   }
 
   async function remove(id: string) {
-    await fetch("/api/portfolio", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "delete", id }),
-    });
-    await reload();
+    try {
+      await apiPost("/api/portfolio", { action: "delete", id });
+      await reload();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not remove holding");
+    }
   }
 
   if (!data) {

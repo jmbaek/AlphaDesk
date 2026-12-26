@@ -1,4 +1,10 @@
+import { handleStaticApi, IS_STATIC } from "@/lib/static-mode";
+
 export async function fetchJson<T>(url: string, init?: RequestInit, timeoutMs = 30000): Promise<T> {
+  if (IS_STATIC && url.startsWith("/api/")) {
+    return handleStaticApi<T>(url, init);
+  }
+
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -33,4 +39,15 @@ export async function fetchJson<T>(url: string, init?: RequestInit, timeoutMs = 
   } finally {
     window.clearTimeout(timer);
   }
+}
+
+export async function apiPost<T = Record<string, unknown>>(
+  url: string,
+  body: Record<string, unknown>,
+): Promise<T> {
+  return fetchJson<T>(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
 }

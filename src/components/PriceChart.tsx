@@ -18,6 +18,7 @@ import {
   formatPrice,
   type ChartAxisRange,
 } from "@/lib/format";
+import { IS_STATIC } from "@/lib/static-mode";
 import type { ChartPoint } from "@/lib/types";
 
 export const RANGES = [
@@ -53,7 +54,7 @@ export function PriceChart({
   const isIntraday = range === "1D" || range === "5D" || range === "10D";
 
   useEffect(() => {
-    if (!symbol) return;
+    if (!symbol || IS_STATIC) return;
     if (range !== "1D" && range !== "5D" && range !== "10D") return;
     if (intradayData[range]) return;
 

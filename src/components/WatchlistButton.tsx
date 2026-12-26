@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { apiPost } from "@/lib/fetch-json";
 
 export function WatchlistButton({
   symbol,
@@ -17,20 +18,7 @@ export function WatchlistButton({
     setBusy(true);
     setError(null);
     try {
-      const response = await fetch("/api/watchlist", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: on ? "remove" : "add", symbol }),
-      });
-      if (!response.ok) {
-        let payload: { error?: string } = {};
-        try {
-          payload = (await response.json()) as { error?: string };
-        } catch {
-          // ignore
-        }
-        throw new Error(payload.error || `Watchlist update failed (${response.status})`);
-      }
+      await apiPost("/api/watchlist", { action: on ? "remove" : "add", symbol });
       setOn(!on);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Watchlist update failed");

@@ -6,6 +6,7 @@ import { RatingBadge } from "@/components/RatingBadge";
 import { SortTh, useTableSort } from "@/components/SortTh";
 import { Sparkline } from "@/components/Sparkline";
 import { fetchJson } from "@/lib/fetch-json";
+import { withBasePath } from "@/lib/static-mode";
 import {
   formatCompact,
   formatMarketCap,
@@ -15,7 +16,7 @@ import {
   signedClass,
 } from "@/lib/format";
 import { SECTORS } from "@/lib/universe";
-import type { RegimeStatus, StrategyCandidate } from "@/app/api/strategy/route";
+import type { RegimeStatus, StrategyCandidate } from "@/lib/types";
 
 type PageTab = "playbook" | "screener";
 type ScenarioKey = "retest" | "runaway" | "fakeout";
@@ -510,7 +511,7 @@ export default function StrategyPage() {
             )}
           </button>
           <a
-            href="/DT_BRS_Backtest_1Y_Report.html"
+            href={withBasePath("/DT_BRS_Backtest_1Y_Report.html")}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-ghost text-xs"

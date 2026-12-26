@@ -276,3 +276,64 @@ export interface AppStore {
   screens: SavedScreen[];
   alerts: PriceAlert[];
 }
+
+export interface StrategyCandidate {
+  symbol: string;
+  name: string;
+  sector: string;
+  quoteType: string;
+  price: number;
+  changePercent: number | null;
+  marketCap: number | null;
+  avgVolume: number | null;
+  resistance: number;
+  support: number;
+  distToResPct: number;
+  baseDepthPct: number;
+  ceilingTouches: number;
+  ema20: number;
+  priceAboveEmaPct: number;
+  emaSlopePct: number;
+  sma50: number;
+  volRatio: number;
+  t1Stop: number;
+  t1Limit: number;
+  t2Limit: number;
+  stopPrice: number;
+  setupScore: number;
+  daysToEarnings: number | null;
+  quantRating: QuantRating | null;
+  wallStreet: QuantRating | null;
+  isWatchlist: boolean;
+  isPortfolio: boolean;
+  sparkline: number[];
+  sparklineChange: number | null;
+}
+
+export interface RegimeStatus {
+  symbol: string;
+  name: string;
+  price: number;
+  ema20: number;
+  sma50: number;
+  emaSlopePct: number;
+  aboveEma20: boolean;
+  aboveSma50: boolean;
+  emaRising: boolean;
+  bullish: boolean;
+}
+
+export interface BondLiveQuote {
+  symbol: string;
+  price: number | null;
+  changePercent: number | null;
+  sparkline: number[];
+  sparklineChange: number | null;
+}
+
+export interface TreasuryRate {
+  symbol: string;
+  label: string;
+  yieldPct: number | null;
+  changePercent: number | null;
+}

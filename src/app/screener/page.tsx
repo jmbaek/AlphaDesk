@@ -14,7 +14,7 @@ import {
 } from "@/lib/format";
 import { SECTORS } from "@/lib/universe";
 import type { LetterGrade, QuantRating, RankedStock, SavedScreen } from "@/lib/types";
-import { fetchJson } from "@/lib/fetch-json";
+import { apiPost, fetchJson } from "@/lib/fetch-json";
 
 const GRADES: LetterGrade[] = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C"];
 const RATINGS: QuantRating[] = ["Strong Buy", "Buy", "Hold", "Sell", "Strong Sell"];
@@ -97,10 +97,9 @@ export default function ScreenerPage() {
   }, [params.toString()]);
 
   async function save() {
-    const response = await fetch("/api/screener", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    setError(null);
+    try {
+      const payload = await apiPost<{ screen?: SavedScreen }>("/api/screener", {
         action: "save",
         name: screenName || "My screen",
         filters: {
@@ -111,21 +110,16 @@ export default function ScreenerPage() {
           maxPe: maxPe ? Number(maxPe) : null,
           minGrade: minValue ? { value: minValue } : {},
         },
-      }),
-    });
-    let payload: { screen?: SavedScreen; error?: string } = {};
-    try {
-      payload = await response.json();
-    } catch {
-      // ignore
+      });
+      if (!payload.screen) {
+        setError("Could not save screen");
+        return;
+      }
+      setScreens((current) => [...current, payload.screen!]);
+      setScreenName("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save screen");
     }
-    if (!response.ok || !payload.screen) {
-      setError(payload.error || `Could not save screen (${response.status})`);
-      return;
-    }
-    const saved = payload.screen;
-    setScreens((current) => [...current, saved]);
-    setScreenName("");
   }
 
   const sort = useTableSort(stocks);
