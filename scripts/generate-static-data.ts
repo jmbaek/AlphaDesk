@@ -304,8 +304,11 @@ async function main() {
   // 2. Market Homepage
   try {
     const market = await getMarketPayload();
-    if (market.indices.some((i) => i.price != null) || !(await fileExists("market.json"))) {
+    const hasHeatmap = market.universeReady && market.heatmap.sectors.length > 0;
+    if (hasHeatmap || !(await fileExists("market.json"))) {
       await writeJson("market.json", market);
+    } else {
+      console.log("  kept existing market.json (live build had empty universe heatmap)");
     }
   } catch (err) {
     console.warn("  market.json generation failed (keeping existing if present):", err);

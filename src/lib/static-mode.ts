@@ -70,7 +70,7 @@ async function loadStaticJson<T>(fileName: string): Promise<T> {
   const url = withBasePath(`/static-data/${fileName}`);
   let pending = staticJsonCache.get(url);
   if (!pending) {
-    pending = fetch(url).then(async (res) => {
+    pending = fetch(url, { cache: "no-cache" }).then(async (res) => {
       if (!res.ok) {
         throw new Error(`Static data not found: ${fileName} (${res.status})`);
       }
