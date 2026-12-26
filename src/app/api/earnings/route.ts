@@ -133,13 +133,23 @@ export async function GET(request: Request) {
       }
     }
 
-    const relevantAll = withEarnings
-      .filter(
-        (item) =>
-          item.daysUntil >= 0 &&
-          (item.daysUntil <= 7 || item.isWatchlist || item.isPortfolio),
-      )
+    const upcomingAll = withEarnings
+      .filter((item) => item.daysUntil >= 0)
       .sort((a, b) => (a.earningsDate || "").localeCompare(b.earningsDate || ""));
+
+    const nextUpcoming = upcomingAll[0]
+      ? {
+          symbol: upcomingAll[0].symbol,
+          name: upcomingAll[0].name,
+          date: upcomingAll[0].earningsDate!,
+          dateYmd: upcomingAll[0].dateYmd,
+          daysUntil: upcomingAll[0].daysUntil,
+        }
+      : null;
+
+    const relevantAll = upcomingAll.filter(
+      (item) => item.daysUntil <= 7 || item.isWatchlist || item.isPortfolio,
+    );
 
     let filtered = relevantAll.filter((item) => {
       if (tab === "my-stocks") {
@@ -223,6 +233,7 @@ export async function GET(request: Request) {
       allEarnings: allRows,
       today: todayYmd,
       updatedAt: universeView.updatedAt,
+      nextUpcoming,
       counts: {
         thisWeek: thisWeekCount,
         myStocks: myStocksCount,

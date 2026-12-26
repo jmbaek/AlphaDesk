@@ -33,11 +33,20 @@ interface Counts {
   myStocks: number;
 }
 
+interface NextUpcomingInfo {
+  symbol: string;
+  name: string;
+  date: string;
+  dateYmd: string;
+  daysUntil: number;
+}
+
 interface EarningsPayload {
   earnings: EarningsRow[];
   allEarnings?: EarningsRow[];
   today: string;
   updatedAt: string | null;
+  nextUpcoming?: NextUpcomingInfo | null;
   counts: Counts;
 }
 
@@ -76,11 +85,13 @@ export default function EarningsPage() {
     thisWeek: 0,
     myStocks: 0,
   });
+  const [nextUpcoming, setNextUpcoming] = useState<NextUpcomingInfo | null>(null);
   const [today, setToday] = useState<string>("");
   const [currentTab, setCurrentTab] = useState<TabKey>("this-week");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const hasAutoSelectedRef = useRef(false);
 
   const loadData = useCallback(async (tab: TabKey, forceRefresh = false) => {
     setLoading(true);
@@ -98,7 +109,16 @@ export default function EarningsPage() {
       setFallbackRows(payload.earnings ?? []);
       if (payload.counts) {
         setCounts(payload.counts);
+        if (
+          !hasAutoSelectedRef.current &&
+          payload.counts.thisWeek === 0 &&
+          payload.counts.myStocks > 0
+        ) {
+          setCurrentTab("my-stocks");
+        }
+        hasAutoSelectedRef.current = true;
       }
+      setNextUpcoming(payload.nextUpcoming ?? null);
       if (payload.today) setToday(payload.today);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Failed to load earnings");
@@ -341,7 +361,43 @@ export default function EarningsPage() {
             {!sort.rows.length && !error && !loading && (
               <tr>
                 <td colSpan={9} className="py-8 text-center text-sm muted">
-                  No earnings reports found for this filter.
+                  {currentTab === "this-week" && !search.trim() ? (
+                    <div className="space-y-2">
+                      <div>
+                        No companies in the ranked universe are scheduled to report earnings in the
+                        next 7 days.
+                      </div>
+                      {nextUpcoming && (
+                        <div className="text-xs">
+                          Next scheduled universe report:{" "}
+                          <Link
+                            href={`/stock/${nextUpcoming.symbol}`}
+                            className="ticker text-[var(--navy)] underline"
+                          >
+                            {nextUpcoming.symbol}
+                          </Link>{" "}
+                          ({nextUpcoming.name}) on{" "}
+                          <strong className="text-[var(--ink)]">
+                            {formatDate(nextUpcoming.dateYmd)}
+                          </strong>{" "}
+                          (in {nextUpcoming.daysUntil}d).
+                        </div>
+                      )}
+                      {counts.myStocks > 0 && (
+                        <div className="pt-1">
+                          <button
+                            type="button"
+                            className="btn-ghost text-xs"
+                            onClick={() => setCurrentTab("my-stocks")}
+                          >
+                            View Watchlist &amp; Portfolio ({counts.myStocks})
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    "No earnings reports found for this filter."
+                  )}
                 </td>
               </tr>
             )}
