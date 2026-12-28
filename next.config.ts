@@ -3,10 +3,6 @@ import os from "node:os";
 import path from "node:path";
 import type { NextConfig } from "next";
 
-const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
-const rawBasePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").trim();
-const basePath = rawBasePath && rawBasePath !== "/" ? rawBasePath.replace(/\/+$/, "") : "";
-
 function localDevOrigins(): string[] {
   const origins = new Set<string>(["127.0.0.1", "localhost"]);
   try {
@@ -37,32 +33,21 @@ function latestUniverseTraceFiles(): string[] {
   return includes;
 }
 
-const nextConfig: NextConfig = isStaticExport
-  ? {
-      output: "export",
-      trailingSlash: true,
-      ...(basePath ? { basePath } : {}),
-      images: {
-        unoptimized: true,
-      },
-    }
-  : {
-      serverExternalPackages: ["yahoo-finance2"],
-      allowedDevOrigins: localDevOrigins(),
-      // Keep Vercel serverless bundles well under the 250 MB limit by excluding
-      // the 154 MB local disk cache and older daily universe snapshots.
-      outputFileTracingExcludes: {
-        "/*": [
-          "./data/cache/**/*",
-          "./data/universe/universe-*.json",
-          "./public/static-data/**/*",
-          "./app.log",
-          "./out/**/*",
-        ],
-      },
-      outputFileTracingIncludes: {
-        "/api/**/*": latestUniverseTraceFiles(),
-      },
-    };
+const nextConfig: NextConfig = {
+  serverExternalPackages: ["yahoo-finance2"],
+  allowedDevOrigins: localDevOrigins(),
+  // Keep Vercel serverless bundles well under the 250 MB limit by excluding
+  // any local disk cache and older daily universe snapshots.
+  outputFileTracingExcludes: {
+    "/*": [
+      "./data/cache/**/*",
+      "./data/universe/universe-*.json",
+      "./app.log",
+    ],
+  },
+  outputFileTracingIncludes: {
+    "/api/**/*": latestUniverseTraceFiles(),
+  },
+};
 
 export default nextConfig;

@@ -6,8 +6,6 @@
   "scripts": {
     "dev": "next dev -p 3847",
     "build": "next build",
-    "build:pages": "node scripts/build-pages.mjs",
-    "data:static": "tsx scripts/generate-static-data.ts",
     "start": "next start -p 3847",
     "lint": "eslint",
     "universe:daily": "tsx scripts/run-daily-universe.ts"

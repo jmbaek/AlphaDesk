@@ -6,7 +6,6 @@ import { RatingBadge } from "@/components/RatingBadge";
 import { SortTh, useTableSort } from "@/components/SortTh";
 import { Sparkline } from "@/components/Sparkline";
 import { fetchJson } from "@/lib/fetch-json";
-import { withBasePath } from "@/lib/static-mode";
 import {
   formatCompact,
   formatMarketCap,
@@ -548,7 +547,7 @@ export default function StrategyPage() {
             )}
           </button>
           <a
-            href={withBasePath("/DT_BRS_Backtest_1Y_Report.html")}
+            href="/DT_BRS_Backtest_1Y_Report.html"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-ghost text-xs"

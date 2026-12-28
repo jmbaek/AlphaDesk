@@ -1,10 +1,4 @@
-import { handleStaticApi, IS_STATIC } from "@/lib/static-mode";
-
 export async function fetchJson<T>(url: string, init?: RequestInit, timeoutMs = 30000): Promise<T> {
-  if (IS_STATIC && url.startsWith("/api/")) {
-    return handleStaticApi<T>(url, init);
-  }
-
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {

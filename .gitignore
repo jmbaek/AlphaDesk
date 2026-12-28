@@ -30,6 +30,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+app.log
 
 # env files (can opt-in for committing if needed)
 .env*
@@ -41,4 +42,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local data directory is tracked in git per user preference
+# runtime cache files
+/data/cache/
