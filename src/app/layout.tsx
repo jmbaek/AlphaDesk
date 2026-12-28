@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/Header";
 import "./globals.css";
 
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-[var(--line)] px-6 py-4 text-xs muted">
           Alpha Desk is a personal research tool. Data from Yahoo Finance. Not investment advice.
         </footer>
+        <Analytics />
       </body>
     </html>
   );
