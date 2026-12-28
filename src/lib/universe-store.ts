@@ -1,8 +1,13 @@
 import { promises as fs } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import type { RankedStock } from "./types";
 
-const SNAPSHOT_DIR = path.join(process.cwd(), "data", "universe");
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const BUNDLED_SNAPSHOT_DIR = path.join(process.cwd(), "data", "universe");
+const WRITABLE_SNAPSHOT_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), "alpha-desk", "universe")
+  : BUNDLED_SNAPSHOT_DIR;
 const LATEST_POINTER = "latest.json";
 const KEEP_FILES = 14;
 
@@ -19,6 +24,8 @@ interface LatestPointer {
   count: number;
 }
 
+let cachedBundledSnapshot: UniverseSnapshot | null = null;
+
 function pad(value: number): string {
   return String(value).padStart(2, "0");
 }
@@ -27,16 +34,16 @@ export function universeSnapshotStamp(date = new Date()): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}-${pad(date.getMinutes())}-${pad(date.getSeconds())}`;
 }
 
-async function ensureDir(): Promise<void> {
-  await fs.mkdir(SNAPSHOT_DIR, { recursive: true });
+async function ensureDir(dir: string): Promise<void> {
+  await fs.mkdir(dir, { recursive: true });
 }
 
-function snapshotPath(fileName: string): string {
-  return path.join(SNAPSHOT_DIR, fileName);
+function snapshotPath(fileName: string, dir = WRITABLE_SNAPSHOT_DIR): string {
+  return path.join(dir, fileName);
 }
 
-async function pruneOldSnapshots(): Promise<void> {
-  const entries = await fs.readdir(SNAPSHOT_DIR);
+async function pruneOldSnapshots(dir: string): Promise<void> {
+  const entries = await fs.readdir(dir);
   const files = entries
     .filter((name) => name.startsWith("universe-") && name.endsWith(".json"))
     .sort()
@@ -45,7 +52,7 @@ async function pruneOldSnapshots(): Promise<void> {
   await Promise.all(
     extra.map(async (name) => {
       try {
-        await fs.unlink(snapshotPath(name));
+        await fs.unlink(snapshotPath(name, dir));
       } catch (error) {
         console.warn(`Could not remove old universe snapshot ${name}:`, error);
       }
@@ -53,8 +60,11 @@ async function pruneOldSnapshots(): Promise<void> {
   );
 }
 
-export async function saveUniverseSnapshot(stocks: RankedStock[], updatedAt = new Date().toISOString()): Promise<UniverseSnapshot> {
-  await ensureDir();
+export async function saveUniverseSnapshot(
+  stocks: RankedStock[],
+  updatedAt = new Date().toISOString(),
+): Promise<UniverseSnapshot> {
+  await ensureDir(WRITABLE_SNAPSHOT_DIR);
   const fileName = `universe-${universeSnapshotStamp()}.json`;
   const payload: UniverseSnapshot = {
     stocks,
@@ -62,26 +72,27 @@ export async function saveUniverseSnapshot(stocks: RankedStock[], updatedAt = ne
     fileName,
     count: stocks.length,
   };
-  const tmp = `${snapshotPath(fileName)}.tmp`;
+  const tmp = `${snapshotPath(fileName, WRITABLE_SNAPSHOT_DIR)}.tmp`;
   await fs.writeFile(tmp, JSON.stringify(payload));
-  await fs.rename(tmp, snapshotPath(fileName));
+  await fs.rename(tmp, snapshotPath(fileName, WRITABLE_SNAPSHOT_DIR));
 
   const pointer: LatestPointer = {
     fileName,
     updatedAt,
     count: stocks.length,
   };
-  const pointerTmp = `${snapshotPath(LATEST_POINTER)}.tmp`;
+  const pointerTmp = `${snapshotPath(LATEST_POINTER, WRITABLE_SNAPSHOT_DIR)}.tmp`;
   await fs.writeFile(pointerTmp, JSON.stringify(pointer, null, 2));
-  await fs.rename(pointerTmp, snapshotPath(LATEST_POINTER));
+  await fs.rename(pointerTmp, snapshotPath(LATEST_POINTER, WRITABLE_SNAPSHOT_DIR));
 
-  await pruneOldSnapshots();
+  await pruneOldSnapshots(WRITABLE_SNAPSHOT_DIR);
+  cachedBundledSnapshot = payload;
   return payload;
 }
 
-async function readSnapshotFile(fileName: string): Promise<UniverseSnapshot | null> {
+async function readSnapshotFile(dir: string, fileName: string): Promise<UniverseSnapshot | null> {
   try {
-    const raw = await fs.readFile(snapshotPath(fileName), "utf8");
+    const raw = await fs.readFile(snapshotPath(fileName, dir), "utf8");
     const parsed = JSON.parse(raw) as UniverseSnapshot;
     if (!parsed?.stocks?.length) return null;
     return {
@@ -95,13 +106,12 @@ async function readSnapshotFile(fileName: string): Promise<UniverseSnapshot | nu
   }
 }
 
-export async function readLatestUniverseSnapshot(): Promise<UniverseSnapshot | null> {
+async function readLatestFromDir(dir: string): Promise<UniverseSnapshot | null> {
   try {
-    await ensureDir();
-    const pointerRaw = await fs.readFile(snapshotPath(LATEST_POINTER), "utf8");
+    const pointerRaw = await fs.readFile(snapshotPath(LATEST_POINTER, dir), "utf8");
     const pointer = JSON.parse(pointerRaw) as LatestPointer;
     if (pointer?.fileName) {
-      const fromPointer = await readSnapshotFile(pointer.fileName);
+      const fromPointer = await readSnapshotFile(dir, pointer.fileName);
       if (fromPointer) return fromPointer;
     }
   } catch {
@@ -109,14 +119,30 @@ export async function readLatestUniverseSnapshot(): Promise<UniverseSnapshot | n
   }
 
   try {
-    const entries = await fs.readdir(SNAPSHOT_DIR);
+    const entries = await fs.readdir(dir);
     const newest = entries
       .filter((name) => name.startsWith("universe-") && name.endsWith(".json"))
       .sort()
       .at(-1);
     if (!newest) return null;
-    return readSnapshotFile(newest);
+    return readSnapshotFile(dir, newest);
   } catch {
     return null;
   }
+}
+
+export async function readLatestUniverseSnapshot(): Promise<UniverseSnapshot | null> {
+  const fromWritable = await readLatestFromDir(WRITABLE_SNAPSHOT_DIR);
+  if (fromWritable) return fromWritable;
+
+  if (WRITABLE_SNAPSHOT_DIR !== BUNDLED_SNAPSHOT_DIR) {
+    if (cachedBundledSnapshot) return cachedBundledSnapshot;
+    const fromBundled = await readLatestFromDir(BUNDLED_SNAPSHOT_DIR);
+    if (fromBundled) {
+      cachedBundledSnapshot = fromBundled;
+      return fromBundled;
+    }
+  }
+
+  return null;
 }

@@ -28,7 +28,10 @@ export function sparklineChange(values: number[] | null | undefined): number | n
   return returnFromPrices(values[values.length - 1], values[0]);
 }
 
-export async function loadSparklines(symbols: string[]): Promise<Map<string, number[]>> {
+export async function loadSparklines(
+  symbols: string[],
+  force = false,
+): Promise<Map<string, number[]>> {
   const unique = [...new Set(symbols.map(normalizeSymbol).filter(Boolean))];
   const bySymbol = new Map<string, number[]>();
   if (!unique.length) return bySymbol;
@@ -36,7 +39,7 @@ export async function loadSparklines(symbols: string[]): Promise<Map<string, num
   await Promise.all(
     unique.map(async (symbol) => {
       try {
-        const points = await getChart(symbol, "1y");
+        const points = await getChart(symbol, "1y", force);
         bySymbol.set(symbol, sparklineCloses(points));
       } catch (error) {
         console.warn(`Sparkline chart failed for ${symbol}:`, error);

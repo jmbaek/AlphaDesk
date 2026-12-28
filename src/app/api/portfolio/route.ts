@@ -8,12 +8,16 @@ import {
 import { getUniverseView } from "@/lib/snapshots";
 import { getQuotes } from "@/lib/yahoo";
 import { normalizeSymbol, scoreToRating } from "@/lib/format";
+import { liveQuoteFields, type QuoteLike } from "@/lib/live-quotes";
 import type { Holding, RankedStock } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const refresh = searchParams.get("refresh") === "1";
     const store = await readStore();
     const portfolio = store.portfolios[0] ?? { id: "default", name: "Personal", holdings: [] };
     const universeView = await getUniverseView();
@@ -25,7 +29,7 @@ export async function GET() {
       ...new Set(portfolio.holdings.map((h) => normalizeSymbol(h.symbol)).filter(Boolean)),
     ];
 
-    const quotes = symbols.length ? await getQuotes(symbols) : [];
+    const quotes = symbols.length ? await getQuotes(symbols, refresh) : [];
     const quotesMap = new Map(quotes.map((q) => [normalizeSymbol(q.symbol), q]));
 
     let totalMarketValue = 0;
@@ -35,11 +39,9 @@ export async function GET() {
       const symbol = normalizeSymbol(h.symbol);
       const ranked = rankedMap.get(symbol);
       const quote = quotesMap.get(symbol);
+      const live = quote ? liveQuoteFields(quote as QuoteLike) : null;
 
-      const price =
-        quote?.regularMarketPrice != null
-          ? Number(quote.regularMarketPrice)
-          : ranked?.price ?? null;
+      const price = live?.price ?? ranked?.price ?? null;
 
       const shares = Number(h.shares) || 0;
       const costBasis = Number(h.costBasis) || 0;
@@ -118,6 +120,7 @@ export async function GET() {
         count: holdings.length,
       },
       sectors,
+      updatedAt: new Date().toISOString(),
     });
   } catch (error) {
     console.error("GET /api/portfolio error:", error);

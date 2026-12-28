@@ -7,6 +7,7 @@ import { normalizeSymbol } from "@/lib/format";
 import type { ChartRange } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const VALID_RANGES: Set<string> = new Set([
   "1d",
@@ -46,11 +47,11 @@ export async function GET(
       return jsonOk({ symbol, range, points });
     }
 
-    const force = searchParams.get("force") === "1";
+    const force = searchParams.get("force") === "1" || searchParams.get("refresh") === "1";
 
     const [analyzed, chart, financials, news, store] = await Promise.all([
       analyzeSymbol(symbol, force),
-      getChart(symbol, range).catch((err) => {
+      getChart(symbol, range, force).catch((err) => {
         console.warn(`Chart fetch failed for ${symbol}:`, err);
         return [];
       }),

@@ -1,3 +1,4 @@
+import { overlayLiveQuotes } from "@/lib/live-quotes";
 import {
   getRankedUniverse,
   getUniverseView,
@@ -11,14 +12,16 @@ import { jsonError, jsonOk, readJson } from "@/lib/http";
 import type { RankedStock, ScreenerFilters } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const wait = searchParams.get("wait") === "1";
     const refresh = searchParams.get("refresh") === "1";
+    const rescore = searchParams.get("rescore") === "1";
 
-    if (refresh) {
+    if (rescore) {
       if (wait) {
         await getRankedUniverse(true);
       } else {
@@ -41,21 +44,26 @@ export async function GET(request: Request) {
       }
     }
 
-    const query = searchParams.get("query") || undefined;
+    const query = (searchParams.get("q") || searchParams.get("query") || "").trim() || undefined;
     const sectorsParam = searchParams.get("sectors");
-    const sectors = sectorsParam ? sectorsParam.split(",").map((s) => s.trim()).filter(Boolean) : undefined;
+    const sectors = sectorsParam
+      ? sectorsParam.split(",").map((s) => s.trim()).filter(Boolean)
+      : undefined;
     const ratingsParam = searchParams.get("ratings");
-    const ratings = ratingsParam ? ratingsParam.split(",").map((r) => r.trim()).filter(Boolean) : undefined;
+    const ratings = ratingsParam
+      ? ratingsParam.split(",").map((r) => r.trim()).filter(Boolean)
+      : undefined;
     const minDividendYield = searchParams.has("minDividendYield")
       ? Number(searchParams.get("minDividendYield"))
       : null;
     const maxPe = searchParams.has("maxPe") ? Number(searchParams.get("maxPe")) : null;
-    const minValueGrade = searchParams.get("minValueGrade") || undefined;
+    const minValueGrade =
+      searchParams.get("value") || searchParams.get("minValueGrade") || undefined;
 
     const minGrade: Partial<Record<string, string>> = {};
     if (minValueGrade) minGrade.value = minValueGrade;
 
-    let filtered = view.stocks.filter((stock: RankedStock) =>
+    const filtered = view.stocks.filter((stock: RankedStock) =>
       matchesFilters(stock, {
         query,
         sectors,
@@ -66,20 +74,27 @@ export async function GET(request: Request) {
       }),
     );
 
-    const store = await readStore();
+    const [liveStocks, store] = await Promise.all([
+      overlayLiveQuotes(filtered, refresh),
+      readStore(),
+    ]);
 
     return jsonOk({
-      stocks: filtered,
+      stocks: liveStocks,
       screens: store.screens,
       warming: isUniverseRefreshing(),
       universe: view.stocks.length,
       target: UNIVERSE.length,
       updatedAt: view.updatedAt,
+      quotesUpdatedAt: new Date().toISOString(),
       snapshotFile: view.fileName,
     });
   } catch (error) {
     console.error("GET /api/screener error:", error);
-    return jsonError(error instanceof Error ? error.message : "Failed to load screener data", 500);
+    return jsonError(
+      error instanceof Error ? error.message : "Failed to load screener data",
+      500,
+    );
   }
 }
 

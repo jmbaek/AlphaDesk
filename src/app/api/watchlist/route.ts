@@ -9,12 +9,16 @@ import { getUniverseView } from "@/lib/snapshots";
 import { getQuotes } from "@/lib/yahoo";
 import { attachSparkline, loadSparklines } from "@/lib/sparkline";
 import { normalizeSymbol } from "@/lib/format";
+import { liveQuoteFields, type QuoteLike } from "@/lib/live-quotes";
 import type { RankedStock } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const refresh = searchParams.get("refresh") === "1";
     const store = await readStore();
     const universeView = await getUniverseView();
     const rankedMap = new Map<string, RankedStock>(
@@ -28,8 +32,8 @@ export async function GET() {
     ];
 
     const [quotes, sparklines] = await Promise.all([
-      allSymbols.length ? getQuotes(allSymbols) : Promise.resolve([]),
-      allSymbols.length ? loadSparklines(allSymbols) : Promise.resolve(new Map()),
+      allSymbols.length ? getQuotes(allSymbols, refresh) : Promise.resolve([]),
+      allSymbols.length ? loadSparklines(allSymbols, refresh) : Promise.resolve(new Map()),
     ]);
 
     const quotesMap = new Map(quotes.map((q) => [normalizeSymbol(q.symbol), q]));
@@ -39,16 +43,10 @@ export async function GET() {
         const symbol = normalizeSymbol(sym);
         const ranked = rankedMap.get(symbol);
         const quote = quotesMap.get(symbol);
+        const live = quote ? liveQuoteFields(quote as QuoteLike) : null;
 
-        const price =
-          quote?.regularMarketPrice != null
-            ? Number(quote.regularMarketPrice)
-            : ranked?.price ?? null;
-
-        const changePercent =
-          quote?.regularMarketChangePercent != null
-            ? Number(quote.regularMarketChangePercent) / 100
-            : ranked?.changePercent ?? null;
+        const price = live?.price ?? ranked?.price ?? null;
+        const changePercent = live?.changePercent ?? ranked?.changePercent ?? null;
 
         const baseRow = {
           symbol,
@@ -83,7 +81,7 @@ export async function GET() {
       };
     });
 
-    return jsonOk({ lists });
+    return jsonOk({ lists, updatedAt: new Date().toISOString() });
   } catch (error) {
     console.error("GET /api/watchlist error:", error);
     return jsonError(error instanceof Error ? error.message : "Failed to load watchlists", 500);

@@ -52,7 +52,7 @@ async function liveOrStale<T>(
 const QUOTE_TTL = 30 * 1000;
 const SUMMARY_TTL = 45 * 60 * 1000;
 const CHART_TTL = 30 * 60 * 1000;
-const SCREEN_TTL = 10 * 60 * 1000;
+const SCREEN_TTL = 2 * 60 * 1000;
 const NEWS_TTL = 10 * 60 * 1000;
 
 async function sleep(ms: number): Promise<void> {
@@ -95,12 +95,16 @@ async function withRetry<T>(label: string, fn: () => Promise<T>, attempts = 2): 
 export async function searchSymbols(query: string) {
   const trimmed = query.trim();
   if (trimmed.length < 1) return [];
-  const result = await withRetry(`search:${trimmed}`, () =>
-    yahooFinance.search(trimmed, {
-      quotesCount: 8,
-      newsCount: 0,
-    }),
-  );
+  const result = (await withRetry(`search:${trimmed}`, () =>
+    yahooFinance.search(
+      trimmed,
+      {
+        quotesCount: 8,
+        newsCount: 0,
+      },
+      { validateResult: false },
+    ),
+  )) as { quotes?: Array<Record<string, unknown>> };
   return (result.quotes ?? [])
     .filter((quote) => "symbol" in quote && Boolean(quote.symbol))
     .map((quote) => ({
@@ -129,7 +133,9 @@ async function rememberQuote(
 
 async function fetchQuoteBatch(batch: string[], bySymbol: Map<string, Quote>): Promise<void> {
   try {
-    const quotes = await withRetry(`quote:${batch.join(",")}`, () => yahooFinance.quote(batch));
+    const quotes = (await withRetry(`quote:${batch.join(",")}`, () =>
+      yahooFinance.quote(batch, undefined, { validateResult: false }),
+    )) as Quote | Quote[];
     const list = Array.isArray(quotes) ? quotes : [quotes];
     await Promise.all(
       list.map((quote, index) => rememberQuote(bySymbol, quote, batch[index])),
@@ -138,7 +144,9 @@ async function fetchQuoteBatch(batch: string[], bySymbol: Map<string, Quote>): P
     console.error("Live batch quote failed:", error);
     for (const symbol of batch) {
       try {
-        const quote = await withRetry(`quote:${symbol}`, () => yahooFinance.quote(symbol));
+        const quote = (await withRetry(`quote:${symbol}`, () =>
+          yahooFinance.quote(symbol, undefined, { validateResult: false }),
+        )) as Quote;
         await rememberQuote(bySymbol, quote, symbol);
       } catch (inner) {
         const stale = await readCacheStaleOk<Quote>(`quote:${symbol}`);
@@ -153,21 +161,25 @@ async function fetchQuoteBatch(batch: string[], bySymbol: Map<string, Quote>): P
   }
 }
 
-export async function getQuotes(symbols: string[]): Promise<Quote[]> {
+export async function getQuotes(symbols: string[], force = false): Promise<Quote[]> {
   const unique = [...new Set(symbols.map(normalizeSymbol).filter(Boolean))].sort();
   if (!unique.length) return [];
 
-  return coalesce(`quotes:${unique.join(",")}`, async () => {
+  return coalesce(`quotes:${force ? "live:" : ""}${unique.join(",")}`, async () => {
     const bySymbol = new Map<string, Quote>();
     const missing: string[] = [];
 
-    await Promise.all(
-      unique.map(async (symbol) => {
-        const cached = await readCache<Quote>(`quote:${symbol}`);
-        if (cached) bySymbol.set(symbol, cached);
-        else missing.push(symbol);
-      }),
-    );
+    if (force) {
+      missing.push(...unique);
+    } else {
+      await Promise.all(
+        unique.map(async (symbol) => {
+          const cached = await readCache<Quote>(`quote:${symbol}`);
+          if (cached) bySymbol.set(symbol, cached);
+          else missing.push(symbol);
+        }),
+      );
+    }
 
     const batches: string[][] = [];
     for (let i = 0; i < missing.length; i += 40) {
@@ -235,8 +247,14 @@ export async function getQuoteSummary(
 export async function getChart(
   symbol: string,
   range: ChartRange = "5y",
+  force = false,
 ): Promise<ChartPoint[]> {
   const key = `chart:${normalizeSymbol(symbol)}:${range}`;
+
+  if (!force) {
+    const cached = await readCache<ChartPoint[]>(key);
+    if (cached && cached.length > 0) return cached;
+  }
 
   let period1: Date;
   let interval: "5m" | "15m" | "30m" | "1d" = "1d";
@@ -284,13 +302,29 @@ export async function getChart(
   return liveOrStale(
     key,
     async () => {
-      const result = await withRetry(`chart:${symbol}:${range}`, () =>
-        yahooFinance.chart(normalizeSymbol(symbol), {
-          period1,
-          interval,
-        }),
+      const result = (await withRetry(`chart:${symbol}:${range}`, () =>
+        yahooFinance.chart(
+          normalizeSymbol(symbol),
+          {
+            period1,
+            interval,
+          },
+          { validateResult: false },
+        ),
+      )) as {
+        quotes?: Array<{
+          date?: Date | string | number;
+          close?: number | null;
+          volume?: number | null;
+          open?: number | null;
+          high?: number | null;
+          low?: number | null;
+        }>;
+      };
+      let rawQuotes = (result.quotes ?? []).filter(
+        (row): row is typeof row & { date: Date | string | number; close: number } =>
+          row?.close != null && row.date != null,
       );
-      let rawQuotes = (result.quotes ?? []).filter((row) => row?.close != null && row.date);
 
       if (range === "1d" && rawQuotes.length > 0) {
         // Isolate the latest trading day in America/New_York
@@ -355,20 +389,35 @@ export async function getScreener(
     | "undervalued_large_caps"
     | "growth_technology_stocks",
   count = 12,
+  force = false,
 ) {
   const key = `screener:${id}:${count}`;
+  if (!force) {
+    const cached = await readCache<unknown>(key);
+    if (cached) return cached;
+  }
   return liveOrStale(
     key,
-    () => withRetry(`screener:${id}`, () => yahooFinance.screener({ scrIds: id, count })),
+    () =>
+      withRetry(`screener:${id}`, () =>
+        yahooFinance.screener({ scrIds: id, count }, undefined, { validateResult: false }),
+      ),
     SCREEN_TTL,
   );
 }
 
-export async function getTrending() {
+export async function getTrending(force = false) {
   const key = "trending:US";
+  if (!force) {
+    const cached = await readCache<unknown>(key);
+    if (cached) return cached;
+  }
   return liveOrStale(
     key,
-    () => withRetry("trending", () => yahooFinance.trendingSymbols("US", { count: 12 })),
+    () =>
+      withRetry("trending", () =>
+        yahooFinance.trendingSymbols("US", { count: 12 }, { validateResult: false }),
+      ),
     SCREEN_TTL,
   );
 }
@@ -538,14 +587,27 @@ function headlineText(item: StockNewsItem): string {
 }
 
 async function fetchSearchNews(ticker: string, count: number): Promise<StockNewsItem[]> {
-  const result = await withRetry(`search-news:${ticker}`, () =>
-    yahooFinance.search(ticker, {
-      quotesCount: 1,
-      newsCount: count,
-      enableFuzzyQuery: false,
-      newsQueryId: "news_cie_ppe_prefix",
-    }),
-  );
+  const result = (await withRetry(`search-news:${ticker}`, () =>
+    yahooFinance.search(
+      ticker,
+      {
+        quotesCount: 1,
+        newsCount: count,
+        enableFuzzyQuery: false,
+        newsQueryId: "news_cie_ppe_prefix",
+      },
+      { validateResult: false },
+    ),
+  )) as {
+    news?: Array<{
+      uuid?: string;
+      link?: string;
+      title?: string;
+      publisher?: string;
+      providerPublishTime?: unknown;
+      thumbnail?: { resolutions?: Array<{ url?: string; width?: number; height?: number }> };
+    }>;
+  };
   return (result.news ?? [])
     .map((item) => ({
       id: String(item.uuid || item.link || item.title),
@@ -650,6 +712,9 @@ export async function getStockNews(symbol: string, count = 8): Promise<StockNews
 
 export async function getFinancials(symbol: string) {
   const key = `financials:${normalizeSymbol(symbol)}`;
+  const cached = await readCache<unknown[]>(key);
+  if (cached) return cached;
+
   const period1 = new Date();
   period1.setFullYear(period1.getFullYear() - 6);
 
@@ -658,11 +723,15 @@ export async function getFinancials(symbol: string) {
       key,
       () =>
         withRetry(`financials:${symbol}`, () =>
-          yahooFinance.fundamentalsTimeSeries(normalizeSymbol(symbol), {
-            period1,
-            type: "annual",
-            module: "all",
-          }),
+          yahooFinance.fundamentalsTimeSeries(
+            normalizeSymbol(symbol),
+            {
+              period1,
+              type: "annual",
+              module: "all",
+            },
+            { validateResult: false },
+          ),
         ),
       SUMMARY_TTL,
     );

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { RatingBadge } from "@/components/RatingBadge";
 import { SortTh, useTableSort } from "@/components/SortTh";
 import {
+  formatDateTime,
   formatMarketCap,
   formatPercent,
   formatPrice,
@@ -33,18 +34,27 @@ interface PortfolioPayload {
   totals: { marketValue: number; cost: number; pnl: number; pnlPct: number | null };
   health: { score: number | null; rating: QuantRating | null; coverage: number; count: number };
   sectors: Record<string, number>;
+  updatedAt?: string;
 }
 
 export default function PortfolioPage() {
   const [data, setData] = useState<PortfolioPayload | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [symbol, setSymbol] = useState("");
   const [shares, setShares] = useState("");
   const [cost, setCost] = useState("");
 
-  async function reload() {
-    const payload = await fetchJson<PortfolioPayload>("/api/portfolio");
-    setData(payload);
+  async function reload(force = false) {
+    if (force) setRefreshing(true);
+    try {
+      const payload = await fetchJson<PortfolioPayload>(
+        force ? "/api/portfolio?refresh=1" : "/api/portfolio",
+      );
+      setData(payload);
+    } finally {
+      if (force) setRefreshing(false);
+    }
   }
 
   useEffect(() => {
@@ -88,10 +98,23 @@ export default function PortfolioPage() {
 
   return (
     <div className="mx-auto max-w-[1320px] px-6 py-6">
-      <h1 className="serif text-3xl">Portfolio</h1>
-      <p className="mt-1 mb-5 text-sm muted">
-        Manual holdings with a Quant health score. No broker login — this stays on your machine.
-      </p>
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="serif text-3xl">Portfolio</h1>
+          <p className="mt-1 text-sm muted">
+            Manual holdings with live prices and a Quant health score.
+            {data.updatedAt ? ` Quotes as of ${formatDateTime(data.updatedAt)}.` : ""}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn-ghost text-xs"
+          onClick={() => void reload(true).catch((err: unknown) => setError(err instanceof Error ? err.message : "Refresh failed"))}
+          disabled={refreshing}
+        >
+          {refreshing ? "Refreshing…" : "Refresh"}
+        </button>
+      </div>
       {error && <div className="mb-4 text-sm text-[var(--down)]">{error}</div>}
 
       <div className="mb-6 grid gap-3 md:grid-cols-4">

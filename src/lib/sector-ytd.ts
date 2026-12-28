@@ -24,15 +24,15 @@ function ytdFromQuote(value: unknown): number | null {
   return Math.abs(raw) > 1.5 ? raw / 100 : raw;
 }
 
-export async function loadSectorYtd(): Promise<SectorYtdLookup> {
+export async function loadSectorYtd(force = false): Promise<SectorYtdLookup> {
   const symbols = [...new Set([...Object.values(SECTOR_ETFS), MARKET_YTD_SYMBOL])];
   try {
     const [quotes, charts] = await Promise.all([
-      getQuotes(symbols),
+      getQuotes(symbols, force),
       Promise.all(
         symbols.map(async (symbol) => {
           try {
-            return await getChart(symbol, "1y");
+            return await getChart(symbol, "1y", force);
           } catch (error) {
             console.warn(`YTD chart failed for ${symbol}:`, error);
             return [] as ChartPoint[];

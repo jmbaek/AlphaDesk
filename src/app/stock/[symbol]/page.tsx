@@ -35,7 +35,12 @@ const EXTRA_SYMBOLS = [
   "SCHD",
 ];
 
+export const dynamicParams = true;
+
 export function generateStaticParams() {
+  if (process.env.NEXT_PUBLIC_STATIC_EXPORT !== "1") {
+    return [];
+  }
   const unique = new Set<string>([...universeSymbols(), ...EXTRA_SYMBOLS]);
   return [...unique].map((symbol) => ({ symbol }));
 }

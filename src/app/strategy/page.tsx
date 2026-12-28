@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RatingBadge } from "@/components/RatingBadge";
 import { SortTh, useTableSort } from "@/components/SortTh";
 import { Sparkline } from "@/components/Sparkline";
@@ -306,10 +306,11 @@ const RISK_MATRIX = [
 
 interface StrategyScreenerPayload {
   candidates: StrategyCandidate[];
-  regimes: RegimeStatus[];
+  regimes?: RegimeStatus[];
   scanning: boolean;
   scannedCount: number;
   totalPoolCount: number;
+  nextOffset?: number | null;
   currentSymbol: string | null;
   today: string;
   updatedAt: string | null;
@@ -345,48 +346,84 @@ export default function StrategyPage() {
   const [maxVolRatio, setMaxVolRatio] = useState("0.95");
   const [hideEarningsRisk, setHideEarningsRisk] = useState(true);
 
+  const scanRunIdRef = useRef(0);
+
   const loadScreener = useCallback(async (forceRefresh = false) => {
-    if (forceRefresh) {
-      setScreenerLoading(true);
-      setScanning(true);
-      setScannedCount(0);
-    }
+    const runId = ++scanRunIdRef.current;
+    setScreenerLoading(true);
+    setScanning(true);
     setScreenerError(null);
+    setScannedCount(0);
+    setCandidates([]);
+
     try {
-      const url = forceRefresh ? "/api/strategy?refresh=1" : "/api/strategy";
-      const payload = await fetchJson<StrategyScreenerPayload>(url, undefined, 60000);
-      setCandidates(payload.candidates ?? []);
-      setRegimes(payload.regimes ?? []);
-      setScanning(Boolean(payload.scanning));
-      setScannedCount(payload.scannedCount ?? 0);
-      setTotalPoolCount(payload.totalPoolCount ?? 0);
-      setCurrentSymbol(payload.currentSymbol ?? null);
+      let offset: number | null = 0;
+      const limit = 50;
+      const bySymbol = new Map<string, StrategyCandidate>();
+
+      while (offset !== null) {
+        if (scanRunIdRef.current !== runId) return;
+        const currentOffset: number = offset;
+        const params = new URLSearchParams({
+          offset: String(currentOffset),
+          limit: String(limit),
+        });
+        if (forceRefresh) params.set("refresh", "1");
+
+        const payload: StrategyScreenerPayload = await fetchJson<StrategyScreenerPayload>(
+          `/api/strategy?${params.toString()}`,
+          undefined,
+          60000,
+        );
+        if (scanRunIdRef.current !== runId) return;
+
+        if (payload.regimes?.length) {
+          setRegimes(payload.regimes);
+        }
+        for (const item of payload.candidates ?? []) {
+          bySymbol.set(item.symbol, item);
+        }
+        setCandidates(
+          [...bySymbol.values()].sort((a, b) => b.setupScore - a.setupScore),
+        );
+        setScannedCount(payload.scannedCount ?? 0);
+        setTotalPoolCount(payload.totalPoolCount ?? 0);
+        setCurrentSymbol(payload.currentSymbol ?? null);
+        setScreenerLoading(false);
+
+        const next: number | null = payload.nextOffset ?? null;
+        if (next === null || next <= currentOffset) {
+          setScanning(false);
+          offset = null;
+        } else {
+          setScanning(true);
+          offset = next;
+        }
+      }
     } catch (err: unknown) {
+      if (scanRunIdRef.current !== runId) return;
       setScreenerError(err instanceof Error ? err.message : "Failed to load DT-BRS candidates");
       setScanning(false);
     } finally {
-      setScreenerLoading(false);
+      if (scanRunIdRef.current === runId) {
+        setScreenerLoading(false);
+      }
     }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      scanRunIdRef.current += 1;
+    };
   }, []);
 
   const handleOpenScreener = () => {
     setPageTab("screener");
     if (!screenerInitialized) {
       setScreenerInitialized(true);
-      setScreenerLoading(true);
       void loadScreener(false);
     }
   };
-
-  useEffect(() => {
-    if (pageTab !== "screener" || !scanning) return;
-    const timer = window.setInterval(() => {
-      void loadScreener(false);
-    }, 600);
-    return () => {
-      window.clearInterval(timer);
-    };
-  }, [pageTab, scanning, loadScreener]);
 
   const scanProgressPct =
     totalPoolCount > 0 ? Math.min(100, Math.round((scannedCount / totalPoolCount) * 100)) : 0;

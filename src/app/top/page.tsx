@@ -74,7 +74,35 @@ export default function TopPage() {
   const [scored, setScored] = useState(0);
   const [target, setTarget] = useState(0);
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const [quotesUpdatedAt, setQuotesUpdatedAt] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
   const [snapshotFile, setSnapshotFile] = useState<string | null>(null);
+
+  async function loadRankings(force = false) {
+    if (force) setRefreshing(true);
+    setError(null);
+    try {
+      const payload = await fetchJson<{
+        stocks: RankedStock[];
+        warming: boolean;
+        universe?: number;
+        target?: number;
+        updatedAt?: string | null;
+        quotesUpdatedAt?: string | null;
+        snapshotFile?: string | null;
+      }>(force ? "/api/screener?refresh=1" : "/api/screener", undefined, 45000);
+      setStocks(payload.stocks);
+      setWarming(Boolean(payload.warming));
+      setScored(payload.universe ?? payload.stocks.length);
+      setTarget(payload.target ?? 0);
+      setUpdatedAt(payload.updatedAt ?? null);
+      setQuotesUpdatedAt(payload.quotesUpdatedAt ?? null);
+      setSnapshotFile(payload.snapshotFile ?? null);
+      return payload;
+    } finally {
+      if (force) setRefreshing(false);
+    }
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -82,21 +110,8 @@ export default function TopPage() {
 
     async function tick() {
       try {
-        const payload = await fetchJson<{
-          stocks: RankedStock[];
-          warming: boolean;
-          universe?: number;
-          target?: number;
-          updatedAt?: string | null;
-          snapshotFile?: string | null;
-        }>("/api/screener");
+        const payload = await loadRankings(false);
         if (cancelled) return;
-        setStocks(payload.stocks);
-        setWarming(Boolean(payload.warming));
-        setScored(payload.universe ?? payload.stocks.length);
-        setTarget(payload.target ?? 0);
-        setUpdatedAt(payload.updatedAt ?? null);
-        setSnapshotFile(payload.snapshotFile ?? null);
         if (payload.warming) {
           timer = window.setTimeout(tick, 4000);
         }
@@ -142,12 +157,25 @@ export default function TopPage() {
 
   return (
     <div className="mx-auto max-w-[1320px] px-6 py-6">
-      <h1 className="serif text-3xl">Top Rated</h1>
-      <p className="mt-1 mb-5 text-sm muted">
-        Curated slices of the Quant universe — the personal version of Seeking Alpha top lists.
-        {updatedAt ? ` Ranks as of ${formatDateTime(updatedAt)}.` : ""}
-        {snapshotFile ? ` (${snapshotFile})` : ""}
-      </p>
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="serif text-3xl">Top Rated</h1>
+          <p className="mt-1 text-sm muted">
+            Curated slices of the Quant universe — the personal version of Seeking Alpha top lists.
+            {quotesUpdatedAt ? ` Live quotes as of ${formatDateTime(quotesUpdatedAt)}.` : ""}
+            {updatedAt ? ` Ranks as of ${formatDateTime(updatedAt)}.` : ""}
+            {snapshotFile ? ` (${snapshotFile})` : ""}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn-ghost text-xs"
+          onClick={() => void loadRankings(true).catch((err: unknown) => setError(err instanceof Error ? err.message : "Refresh failed"))}
+          disabled={refreshing}
+        >
+          {refreshing ? "Refreshing…" : "Refresh Quotes"}
+        </button>
+      </div>
       <div className="mb-4 flex flex-wrap gap-2">
         {LISTS.map((item) => (
           <button

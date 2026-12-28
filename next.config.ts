@@ -1,4 +1,6 @@
+import fs from "node:fs";
 import os from "node:os";
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
@@ -21,6 +23,20 @@ function localDevOrigins(): string[] {
   return [...origins];
 }
 
+function latestUniverseTraceFiles(): string[] {
+  const includes = ["./data/store.json", "./data/universe/latest.json"];
+  try {
+    const pointerPath = path.join(process.cwd(), "data", "universe", "latest.json");
+    const pointer = JSON.parse(fs.readFileSync(pointerPath, "utf8")) as { fileName?: string };
+    if (pointer?.fileName) {
+      includes.push(`./data/universe/${pointer.fileName}`);
+    }
+  } catch {
+    // No bundled snapshot pointer found; runtime will fetch live
+  }
+  return includes;
+}
+
 const nextConfig: NextConfig = isStaticExport
   ? {
       output: "export",
@@ -33,6 +49,20 @@ const nextConfig: NextConfig = isStaticExport
   : {
       serverExternalPackages: ["yahoo-finance2"],
       allowedDevOrigins: localDevOrigins(),
+      // Keep Vercel serverless bundles well under the 250 MB limit by excluding
+      // the 154 MB local disk cache and older daily universe snapshots.
+      outputFileTracingExcludes: {
+        "/*": [
+          "./data/cache/**/*",
+          "./data/universe/universe-*.json",
+          "./public/static-data/**/*",
+          "./app.log",
+          "./out/**/*",
+        ],
+      },
+      outputFileTracingIncludes: {
+        "/api/**/*": latestUniverseTraceFiles(),
+      },
     };
 
 export default nextConfig;

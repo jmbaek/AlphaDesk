@@ -294,7 +294,7 @@ export async function fetchSectorNews(force = false): Promise<NewsPayload> {
   ];
 
   // Fetch live quotes for ETF, SPY, and user stocks
-  const quotes = await getQuotes(quoteSymbols).catch((err) => {
+  const quotes = await getQuotes(quoteSymbols, force).catch((err) => {
     console.warn("News quotes lookup failed:", err);
     return [];
   });
@@ -356,19 +356,30 @@ export async function fetchSectorNews(force = false): Promise<NewsPayload> {
       // 1. Sector ETF search news
       fetchJobs.push(
         yf
-          .search(etf, { quotesCount: 1, newsCount: 12 })
-          .then((res) =>
-            (res.news ?? []).map((item) => ({
+          .search(etf, { quotesCount: 1, newsCount: 12 }, { validateResult: false })
+          .then((raw) => {
+            const res = raw as {
+              news?: Array<{
+                uuid?: string;
+                link?: string;
+                title?: string;
+                publisher?: string;
+                providerPublishTime?: unknown;
+                thumbnail?: { resolutions?: Array<{ url?: string; width?: number; height?: number }> };
+                relatedTickers?: string[];
+              }>;
+            };
+            return (res.news ?? []).map((item) => ({
               id: String(item.uuid || item.link || item.title),
               title: String(item.title ?? "").trim(),
               publisher: String(item.publisher || "Yahoo Finance"),
               link: safeHttpUrl(item.link),
               publishedAt: asDate(item.providerPublishTime),
               thumbnail: newsThumbnail(item.thumbnail?.resolutions),
-              relatedTickers: (item as { relatedTickers?: string[] }).relatedTickers,
+              relatedTickers: item.relatedTickers,
               fromQuery: etf,
-            })),
-          )
+            }));
+          })
           .catch((err) => {
             console.warn(`Search news failed for ETF ${etf}:`, err);
             return [];
@@ -380,19 +391,30 @@ export async function fetchSectorNews(force = false): Promise<NewsPayload> {
       if (sectorPhrase) {
         fetchJobs.push(
           yf
-            .search(sectorPhrase, { quotesCount: 1, newsCount: 8 })
-            .then((res) =>
-              (res.news ?? []).map((item) => ({
+            .search(sectorPhrase, { quotesCount: 1, newsCount: 8 }, { validateResult: false })
+            .then((raw) => {
+              const res = raw as {
+                news?: Array<{
+                  uuid?: string;
+                  link?: string;
+                  title?: string;
+                  publisher?: string;
+                  providerPublishTime?: unknown;
+                  thumbnail?: { resolutions?: Array<{ url?: string; width?: number; height?: number }> };
+                  relatedTickers?: string[];
+                }>;
+              };
+              return (res.news ?? []).map((item) => ({
                 id: String(item.uuid || item.link || item.title),
                 title: String(item.title ?? "").trim(),
                 publisher: String(item.publisher || "Yahoo Finance"),
                 link: safeHttpUrl(item.link),
                 publishedAt: asDate(item.providerPublishTime),
                 thumbnail: newsThumbnail(item.thumbnail?.resolutions),
-                relatedTickers: (item as { relatedTickers?: string[] }).relatedTickers,
+                relatedTickers: item.relatedTickers,
                 fromQuery: sectorPhrase,
-              })),
-            )
+              }));
+            })
             .catch(() => []),
         );
       }
@@ -401,19 +423,30 @@ export async function fetchSectorNews(force = false): Promise<NewsPayload> {
       for (const sym of sectorUserSymbols.slice(0, 4)) {
         fetchJobs.push(
           yf
-            .search(sym, { quotesCount: 1, newsCount: 6 })
-            .then((res) =>
-              (res.news ?? []).map((item) => ({
+            .search(sym, { quotesCount: 1, newsCount: 6 }, { validateResult: false })
+            .then((raw) => {
+              const res = raw as {
+                news?: Array<{
+                  uuid?: string;
+                  link?: string;
+                  title?: string;
+                  publisher?: string;
+                  providerPublishTime?: unknown;
+                  thumbnail?: { resolutions?: Array<{ url?: string; width?: number; height?: number }> };
+                  relatedTickers?: string[];
+                }>;
+              };
+              return (res.news ?? []).map((item) => ({
                 id: String(item.uuid || item.link || item.title),
                 title: String(item.title ?? "").trim(),
                 publisher: String(item.publisher || "Yahoo Finance"),
                 link: safeHttpUrl(item.link),
                 publishedAt: asDate(item.providerPublishTime),
                 thumbnail: newsThumbnail(item.thumbnail?.resolutions),
-                relatedTickers: (item as { relatedTickers?: string[] }).relatedTickers,
+                relatedTickers: item.relatedTickers,
                 fromQuery: sym,
-              })),
-            )
+              }));
+            })
             .catch(() => []),
         );
       }

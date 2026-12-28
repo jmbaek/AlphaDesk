@@ -1,4 +1,3 @@
-import { readCacheStaleOk } from "@/lib/cache";
 import { normalizeSymbol } from "@/lib/format";
 import { jsonError, jsonOk } from "@/lib/http";
 import { getUniverseView } from "@/lib/snapshots";
@@ -8,6 +7,7 @@ import type { ChartPoint, QuantRating, RankedStock } from "@/lib/types";
 import { getChart } from "@/lib/yahoo";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const LIQUID_ETFS: Array<{ symbol: string; name: string; sector: string }> = [
   { symbol: "SPY", name: "SPDR S&P 500 ETF Trust", sector: "ETF" },
@@ -88,26 +88,6 @@ interface PoolMeta {
   isWatchlist: boolean;
   isPortfolio: boolean;
 }
-
-// In-memory chart cache and scan progress state
-const chartMemoryCache = new Map<string, ChartPoint[]>();
-let initialDiskHydrated = false;
-
-const scanProgress: {
-  running: boolean;
-  completedOnce: boolean;
-  scanned: number;
-  total: number;
-  currentSymbol: string | null;
-  activeSymbols: Set<string>;
-} = {
-  running: false,
-  completedOnce: false,
-  scanned: 0,
-  total: 0,
-  currentSymbol: null,
-  activeSymbols: new Set(),
-};
 
 function computeEmaSeries(closes: number[], period = 20): number[] {
   if (closes.length < period) return [];
@@ -197,7 +177,7 @@ function evaluateChart(
 
   const prevClose = closes[n - 2];
   const computedChangePct =
-    meta.changePercent ?? (prevClose > 0 ? (price - prevClose) / prevClose : null);
+    prevClose > 0 ? (price - prevClose) / prevClose : meta.changePercent;
 
   // 20-Day EMA & 50-Day SMA
   const emaSeries = computeEmaSeries(closes, 20);
@@ -303,64 +283,15 @@ function evaluateChart(
   };
 }
 
-function startFullScan(poolMetas: PoolMeta[]): void {
-  if (scanProgress.running) return;
-
-  scanProgress.running = true;
-  scanProgress.scanned = 0;
-  scanProgress.total = poolMetas.length;
-  scanProgress.currentSymbol = poolMetas[0]?.symbol ?? null;
-  scanProgress.activeSymbols.clear();
-
-  void (async () => {
-    try {
-      const concurrency = 12;
-      for (let i = 0; i < poolMetas.length; i += concurrency) {
-        const batch = poolMetas.slice(i, i + concurrency);
-        let hadNetworkFetch = false;
-
-        await Promise.all(
-          batch.map(async (meta) => {
-            scanProgress.currentSymbol = meta.symbol;
-            try {
-              const cached = await readCacheStaleOk<ChartPoint[]>(`chart:${meta.symbol}:1y`);
-              if (cached.value && cached.value.length >= 55 && !cached.stale) {
-                chartMemoryCache.set(meta.symbol, cached.value);
-              } else {
-                hadNetworkFetch = true;
-                const live = await getChart(meta.symbol, "1y");
-                if (live && live.length >= 55) {
-                  chartMemoryCache.set(meta.symbol, live);
-                } else if (cached.value && cached.value.length >= 55) {
-                  chartMemoryCache.set(meta.symbol, cached.value);
-                }
-              }
-            } catch {
-              // Keep existing memory/disk cache if fetch fails
-            } finally {
-              scanProgress.activeSymbols.add(meta.symbol);
-              scanProgress.scanned += 1;
-            }
-          }),
-        );
-
-        // If the entire batch was already warm in disk cache, yield briefly so the progress meter updates smoothly
-        if (!hadNetworkFetch) {
-          await new Promise((resolve) => setTimeout(resolve, 35));
-        }
-      }
-    } finally {
-      scanProgress.running = false;
-      scanProgress.completedOnce = true;
-      scanProgress.currentSymbol = null;
-    }
-  })();
-}
-
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const refresh = searchParams.get("refresh") === "1";
+    const offset = Math.max(0, Number.parseInt(searchParams.get("offset") || "0", 10) || 0);
+    const limit = Math.min(
+      100,
+      Math.max(10, Number.parseInt(searchParams.get("limit") || "50", 10) || 50),
+    );
 
     const [universeView, store] = await Promise.all([
       getUniverseView(),
@@ -378,7 +309,6 @@ export async function GET(request: Request) {
 
     const todayYmd = getMarketDateYmd();
 
-    // Build liquid candidate pool: Major ETFs + liquid US universe stocks
     const stockMap = new Map<string, RankedStock>();
     for (const s of universeView.stocks) {
       stockMap.set(normalizeSymbol(s.symbol), s);
@@ -433,77 +363,66 @@ export async function GET(request: Request) {
       });
     }
 
-    // Hydrate memory cache from disk once on server startup
-    if (!initialDiskHydrated) {
-      initialDiskHydrated = true;
+    const slice = poolMetas.slice(offset, offset + limit);
+    const chartMap = new Map<string, ChartPoint[]>();
+
+    // Fetch charts synchronously in bounded concurrency chunks (serverless-safe)
+    const concurrency = 12;
+    for (let i = 0; i < slice.length; i += concurrency) {
+      const chunk = slice.slice(i, i + concurrency);
       await Promise.all(
-        poolMetas.map(async (meta) => {
-          const cached = await readCacheStaleOk<ChartPoint[]>(`chart:${meta.symbol}:1y`);
-          if (cached.value && cached.value.length >= 55) {
-            chartMemoryCache.set(meta.symbol, cached.value);
+        chunk.map(async (meta) => {
+          try {
+            const pts = await getChart(meta.symbol, "1y", refresh);
+            if (pts && pts.length >= 55) {
+              chartMap.set(meta.symbol, pts);
+            }
+          } catch {
+            // Skip tickers that fail chart lookup
           }
         }),
       );
     }
 
-    // Start full 999-ticker scan only once on first screener open, or when refresh=1 is explicitly clicked
-    if (refresh || (!scanProgress.running && !scanProgress.completedOnce)) {
-      startFullScan(poolMetas);
+    // Compute SPY & QQQ regime statuses on the first batch
+    let regimes: RegimeStatus[] | undefined;
+    if (offset === 0) {
+      const [spyPoints, qqqPoints] = await Promise.all([
+        chartMap.get("SPY")
+          ? Promise.resolve(chartMap.get("SPY")!)
+          : getChart("SPY", "1y", refresh).catch(() => [] as ChartPoint[]),
+        chartMap.get("QQQ")
+          ? Promise.resolve(chartMap.get("QQQ")!)
+          : getChart("QQQ", "1y", refresh).catch(() => [] as ChartPoint[]),
+      ]);
+      regimes = [
+        evaluateRegime("SPY", "S&P 500 ETF", spyPoints),
+        evaluateRegime("QQQ", "Nasdaq 100 ETF", qqqPoints),
+      ].filter((r): r is RegimeStatus => Boolean(r));
     }
-
-    // Ensure SPY & QQQ regime statuses are available
-    const [spyPoints, qqqPoints] = await Promise.all([
-      chartMemoryCache.get("SPY")
-        ? Promise.resolve(chartMemoryCache.get("SPY")!)
-        : readCacheStaleOk<ChartPoint[]>("chart:SPY:1y").then((c) =>
-            c.value?.length ? c.value : getChart("SPY", "1y").catch(() => [] as ChartPoint[]),
-          ),
-      chartMemoryCache.get("QQQ")
-        ? Promise.resolve(chartMemoryCache.get("QQQ")!)
-        : readCacheStaleOk<ChartPoint[]>("chart:QQQ:1y").then((c) =>
-            c.value?.length ? c.value : getChart("QQQ", "1y").catch(() => [] as ChartPoint[]),
-          ),
-    ]);
-
-    if (spyPoints.length >= 55) chartMemoryCache.set("SPY", spyPoints);
-    if (qqqPoints.length >= 55) chartMemoryCache.set("QQQ", qqqPoints);
-
-    const regimes: RegimeStatus[] = [
-      evaluateRegime("SPY", "S&P 500 ETF", spyPoints),
-      evaluateRegime("QQQ", "Nasdaq 100 ETF", qqqPoints),
-    ].filter((r): r is RegimeStatus => Boolean(r));
 
     const candidates: StrategyCandidate[] = [];
-    for (const meta of poolMetas) {
-      // During an active refresh scan, only include tickers scanned so far in this run
-      if (scanProgress.running && !scanProgress.activeSymbols.has(meta.symbol)) {
-        continue;
-      }
-      const pts = chartMemoryCache.get(meta.symbol);
+    for (const meta of slice) {
+      const pts = chartMap.get(meta.symbol);
       if (!pts) continue;
       const evaluated = evaluateChart(meta, pts, todayYmd);
-      if (evaluated) {
-        candidates.push(evaluated);
-      }
+      if (evaluated) candidates.push(evaluated);
     }
-
     candidates.sort((a, b) => b.setupScore - a.setupScore);
 
-    const scannedCount = scanProgress.running
-      ? scanProgress.scanned
-      : scanProgress.completedOnce
-        ? poolMetas.length
-        : chartMemoryCache.size;
+    const scannedCount = Math.min(poolMetas.length, offset + slice.length);
+    const nextOffset = scannedCount < poolMetas.length ? scannedCount : null;
 
     return jsonOk({
       candidates,
-      regimes,
-      scanning: scanProgress.running,
+      ...(regimes ? { regimes } : {}),
+      scanning: nextOffset !== null,
       scannedCount,
       totalPoolCount: poolMetas.length,
-      currentSymbol: scanProgress.currentSymbol,
+      nextOffset,
+      currentSymbol: slice.at(-1)?.symbol ?? null,
       today: todayYmd,
-      updatedAt: universeView.updatedAt,
+      updatedAt: new Date().toISOString(),
     });
   } catch (error) {
     console.error("GET /api/strategy error:", error);

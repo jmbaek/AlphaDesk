@@ -4,6 +4,7 @@ import { getChart } from "@/lib/yahoo";
 import type { ChartRange } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const VALID_RANGES: Set<string> = new Set([
   "1d",

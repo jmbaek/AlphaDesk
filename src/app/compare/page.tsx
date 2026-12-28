@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { GradeBadge, RatingBadge } from "@/components/RatingBadge";
 import { useTableSort } from "@/components/SortTh";
 import {
+  formatDateTime,
   formatMarketCap,
   formatPercent,
   formatPrice,
@@ -18,17 +19,21 @@ const PRESET = "AAPL,MSFT,GOOGL,AMZN,META,NVDA";
 export default function ComparePage() {
   const [input, setInput] = useState(PRESET);
   const [stocks, setStocks] = useState<Array<RankedStock | { symbol: string; error: true }>>([]);
+  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  async function run(symbols = input) {
+  async function run(symbols = input, force = false) {
     setBusy(true);
     setError(null);
     try {
+      const url = `/api/compare?symbols=${encodeURIComponent(symbols)}${force ? "&refresh=1" : ""}`;
       const payload = await fetchJson<{
         stocks: Array<RankedStock | { symbol: string; error: true }>;
-      }>(`/api/compare?symbols=${encodeURIComponent(symbols)}`, undefined, 60000);
+        updatedAt?: string;
+      }>(url, undefined, 60000);
       setStocks(payload.stocks);
+      if (payload.updatedAt) setUpdatedAt(payload.updatedAt);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Compare failed");
     } finally {
@@ -71,7 +76,10 @@ export default function ComparePage() {
   return (
     <div className="mx-auto max-w-[1320px] px-6 py-6">
       <h1 className="serif text-3xl">Compare</h1>
-      <p className="mt-1 mb-5 text-sm muted">Side-by-side Quant grades and key stats for up to six names.</p>
+      <p className="mt-1 mb-5 text-sm muted">
+        Side-by-side Quant grades and key stats for up to six names.
+        {updatedAt ? ` Live quotes as of ${formatDateTime(updatedAt)}.` : ""}
+      </p>
       <div className="mb-5 flex max-w-3xl gap-2">
         <input
           className="input"
@@ -79,7 +87,7 @@ export default function ComparePage() {
           onChange={(event) => setInput(event.target.value)}
           placeholder="AAPL,MSFT,GOOGL"
         />
-        <button type="button" className="btn" onClick={() => run()} disabled={busy}>
+        <button type="button" className="btn" onClick={() => run(input, true)} disabled={busy}>
           {busy ? "Loading…" : "Compare"}
         </button>
       </div>

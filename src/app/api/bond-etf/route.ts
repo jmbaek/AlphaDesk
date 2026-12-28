@@ -5,6 +5,7 @@ import { loadSparklines, sparklineChange, sparklineForRow } from "@/lib/sparklin
 import { getQuotes } from "@/lib/yahoo";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const BOND_ETF_SYMBOLS = [
   "BND",
@@ -43,11 +44,13 @@ const TREASURY_LABELS: Record<string, string> = {
   "^TYX": "30-Year Treasury",
 };
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const refresh = searchParams.get("refresh") === "1";
     const [quotes, sparklines] = await Promise.all([
-      getQuotes([...BOND_ETF_SYMBOLS, ...TREASURY_SYMBOLS]),
-      loadSparklines(BOND_ETF_SYMBOLS),
+      getQuotes([...BOND_ETF_SYMBOLS, ...TREASURY_SYMBOLS], refresh),
+      loadSparklines(BOND_ETF_SYMBOLS, refresh),
     ]);
 
     const quoteMap = new Map(quotes.map((q) => [normalizeSymbol(q.symbol), q]));

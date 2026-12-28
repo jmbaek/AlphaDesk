@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { RatingBadge } from "@/components/RatingBadge";
 import { Sparkline } from "@/components/Sparkline";
 import { SortTh, useTableSort } from "@/components/SortTh";
-import { formatPercent, formatPrice, formatRatio, signedClass } from "@/lib/format";
+import { formatDateTime, formatPercent, formatPrice, formatRatio, signedClass } from "@/lib/format";
 import type { QuantResult, QuantRating } from "@/lib/types";
 import { apiPost, fetchJson } from "@/lib/fetch-json";
 
@@ -34,13 +34,23 @@ export default function WatchlistPage() {
   const [lists, setLists] = useState<WatchList[]>([]);
   const [active, setActive] = useState("default");
   const [symbol, setSymbol] = useState("");
+  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function reload() {
-    const payload = await fetchJson<{ lists: WatchList[] }>("/api/watchlist");
-    setLists(payload.lists);
-    if (!payload.lists.find((list: WatchList) => list.id === active)) {
-      setActive(payload.lists[0]?.id ?? "default");
+  async function reload(force = false) {
+    if (force) setRefreshing(true);
+    try {
+      const payload = await fetchJson<{ lists: WatchList[]; updatedAt?: string }>(
+        force ? "/api/watchlist?refresh=1" : "/api/watchlist",
+      );
+      setLists(payload.lists);
+      if (payload.updatedAt) setUpdatedAt(payload.updatedAt);
+      if (!payload.lists.find((list: WatchList) => list.id === active)) {
+        setActive(payload.lists[0]?.id ?? "default");
+      }
+    } finally {
+      if (force) setRefreshing(false);
     }
   }
 
@@ -76,8 +86,23 @@ export default function WatchlistPage() {
 
   return (
     <div className="mx-auto max-w-[1320px] px-6 py-6">
-      <h1 className="serif text-3xl">Watchlist</h1>
-      <p className="mt-1 mb-5 text-sm muted">Keep names you want to revisit, with Quant and Wall Street ratings visible.</p>
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="serif text-3xl">Watchlist</h1>
+          <p className="mt-1 text-sm muted">
+            Keep names you want to revisit, with live prices, Quant, and Wall Street ratings visible.
+            {updatedAt ? ` Quotes as of ${formatDateTime(updatedAt)}.` : ""}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn-ghost text-xs"
+          onClick={() => void reload(true).catch((err: unknown) => setError(err instanceof Error ? err.message : "Refresh failed"))}
+          disabled={refreshing}
+        >
+          {refreshing ? "Refreshing…" : "Refresh"}
+        </button>
+      </div>
       {error && <div className="mb-4 text-sm text-[var(--down)]">{error}</div>}
       <div className="mb-4 flex flex-wrap gap-2">
         {lists.map((list) => (

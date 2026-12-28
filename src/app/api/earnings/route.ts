@@ -16,6 +16,7 @@ import { liveQuoteFields, type QuoteLike } from "@/lib/live-quotes";
 import type { ChartPoint } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 function getMarketDateYmd(date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", {
@@ -174,10 +175,17 @@ export async function GET(request: Request) {
     const quotesMap = new Map<string, Quote>();
     const sparklinesMap = new Map<string, number[]>();
 
-    if (refresh && priorityList.length) {
+    if (priorityList.length) {
       const [liveQuotes, liveSparks] = await Promise.all([
-        getQuotes(priorityList),
-        loadSparklines(priorityList.slice(0, 25)),
+        getQuotes(priorityList, refresh).catch(() => [] as Quote[]),
+        refresh
+          ? loadSparklines(priorityList.slice(0, 25), true)
+          : Promise.all(
+              priorityList.slice(0, 25).map(async (sym) => {
+                const cachedChart = await readCacheStaleOk<ChartPoint[]>(`chart:${sym}:1y`);
+                return [sym, cachedChart.value?.length ? sparklineCloses(cachedChart.value) : []] as const;
+              }),
+            ).then((entries) => new Map(entries.filter(([, pts]) => pts.length > 0))),
       ]);
       for (const q of liveQuotes) {
         quotesMap.set(normalizeSymbol(q.symbol), q);
@@ -185,21 +193,6 @@ export async function GET(request: Request) {
       for (const [k, v] of liveSparks.entries()) {
         sparklinesMap.set(k, v);
       }
-    } else if (priorityList.length) {
-      await Promise.all(
-        priorityList.map(async (sym) => {
-          const [cachedQuote, cachedChart] = await Promise.all([
-            readCacheStaleOk<Quote>(`quote:${sym}`),
-            readCacheStaleOk<ChartPoint[]>(`chart:${sym}:1y`),
-          ]);
-          if (cachedQuote.value) {
-            quotesMap.set(sym, cachedQuote.value);
-          }
-          if (cachedChart.value?.length) {
-            sparklinesMap.set(sym, sparklineCloses(cachedChart.value));
-          }
-        }),
-      );
     }
 
     const toRow = (s: (typeof withEarnings)[number]) => {
@@ -233,6 +226,7 @@ export async function GET(request: Request) {
       allEarnings: allRows,
       today: todayYmd,
       updatedAt: universeView.updatedAt,
+      quotesUpdatedAt: new Date().toISOString(),
       nextUpcoming,
       counts: {
         thisWeek: thisWeekCount,

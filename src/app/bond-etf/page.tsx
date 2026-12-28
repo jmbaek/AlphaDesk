@@ -573,14 +573,14 @@ export default function BondEtfPage() {
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
-  const loadLiveMarket = useCallback(async () => {
+  const loadLiveMarket = useCallback(async (force = false) => {
     setRefreshing(true);
     try {
       const payload = await fetchJson<{
         etfs: Record<string, BondLiveQuote>;
         treasuries: TreasuryRate[];
         updatedAt: string;
-      }>("/api/bond-etf");
+      }>(force ? "/api/bond-etf?refresh=1" : "/api/bond-etf");
       if (payload.etfs) setLiveEtfs(payload.etfs);
       if (payload.treasuries) setTreasuries(payload.treasuries);
       if (payload.updatedAt) setUpdatedAt(payload.updatedAt);
@@ -700,7 +700,7 @@ export default function BondEtfPage() {
             </span>
             <button
               type="button"
-              onClick={() => loadLiveMarket()}
+              onClick={() => loadLiveMarket(true)}
               disabled={refreshing}
               className="btn-ghost py-0.5 px-2.5 text-[11px]"
             >

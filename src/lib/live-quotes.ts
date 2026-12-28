@@ -92,10 +92,16 @@ export function applyLiveQuote<T extends LivePriceFields>(row: T, quote?: unknow
   };
 }
 
-export async function overlayLiveQuotes<T extends LivePriceFields>(rows: T[]): Promise<T[]> {
+export async function overlayLiveQuotes<T extends LivePriceFields>(
+  rows: T[],
+  force = false,
+): Promise<T[]> {
   if (!rows.length) return rows;
   try {
-    const quotes = await getQuotes(rows.map((row) => row.symbol));
+    const quotes = await getQuotes(
+      rows.map((row) => row.symbol),
+      force,
+    );
     const bySymbol = new Map(
       quotes.map((quote) => [normalizeSymbol(quote.symbol ?? ""), quote]),
     );

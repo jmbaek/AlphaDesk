@@ -35,6 +35,7 @@ export interface MarketPayload {
   universeSize: number;
   universeUpdatedAt: string | null;
   universeFileName: string | null;
+  marketUpdatedAt: string;
   error?: string;
 }
 
@@ -59,18 +60,18 @@ async function settled<T>(promise: Promise<T>, fallback: T): Promise<T> {
   }
 }
 
-export async function getMarketPayload(): Promise<MarketPayload> {
+export async function getMarketPayload(force = false): Promise<MarketPayload> {
   const store = await readStore();
   const watchSymbols = store.watchlists[0]?.symbols ?? [];
 
   const [indexQuotes, gainers, losers, actives, universeView, watchQuotes] =
     await Promise.all([
-      settled(getQuotes(INDEX_SYMBOLS.map((item) => item.symbol)), []),
-      settled(getScreener("day_gainers", 10), null),
-      settled(getScreener("day_losers", 10), null),
-      settled(getScreener("most_actives", 10), null),
+      settled(getQuotes(INDEX_SYMBOLS.map((item) => item.symbol), force), []),
+      settled(getScreener("day_gainers", 10, force), null),
+      settled(getScreener("day_losers", 10, force), null),
+      settled(getScreener("most_actives", 10, force), null),
       settled(getUniverseView(), { stocks: [], updatedAt: null, fileName: null }),
-      watchSymbols.length ? settled(getQuotes(watchSymbols), []) : Promise.resolve([]),
+      watchSymbols.length ? settled(getQuotes(watchSymbols, force), []) : Promise.resolve([]),
     ]);
 
   const indices = INDEX_SYMBOLS.map((item) => {
@@ -83,10 +84,10 @@ export async function getMarketPayload(): Promise<MarketPayload> {
   });
 
   const [universe, sectorYtd, watchSparklines] = await Promise.all([
-    overlayLiveQuotes(universeView.stocks),
-    loadSectorYtd(),
+    overlayLiveQuotes(universeView.stocks, force),
+    loadSectorYtd(force),
     watchSymbols.length
-      ? settled(loadSparklines(watchSymbols), new Map<string, number[]>())
+      ? settled(loadSparklines(watchSymbols, force), new Map<string, number[]>())
       : Promise.resolve(new Map<string, number[]>()),
   ]);
   const heatmap = buildSectorHeatmap(universe, sectorYtd);
@@ -120,5 +121,6 @@ export async function getMarketPayload(): Promise<MarketPayload> {
     universeSize: universe.length,
     universeUpdatedAt: universeView.updatedAt,
     universeFileName: universeView.fileName,
+    marketUpdatedAt: new Date().toISOString(),
   };
 }

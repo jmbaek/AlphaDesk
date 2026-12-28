@@ -27,6 +27,8 @@ export default function ScreenerPage() {
   const [target, setTarget] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [updatedAt, setUpdatedAt] = useState<string | null>(null);
+  const [quotesUpdatedAt, setQuotesUpdatedAt] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
   const [snapshotFile, setSnapshotFile] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [sectors, setSectors] = useState<string[]>([]);
@@ -49,26 +51,33 @@ export default function ScreenerPage() {
 
   async function load(options: { wait?: boolean; refresh?: boolean } = {}) {
     setError(null);
-    const search = new URLSearchParams(params);
-    if (options.wait) search.set("wait", "1");
-    if (options.refresh) search.set("refresh", "1");
-    const payload = await fetchJson<{
-      stocks: RankedStock[];
-      screens?: SavedScreen[];
-      warming: boolean;
-      universe?: number;
-      target?: number;
-      updatedAt?: string | null;
-      snapshotFile?: string | null;
-    }>(`/api/screener?${search.toString()}`, undefined, options.wait ? 180000 : 30000);
-    setStocks(payload.stocks);
-    setScreens(payload.screens ?? []);
-    setWarming(Boolean(payload.warming));
-    setScored(payload.universe ?? payload.stocks.length);
-    setTarget(payload.target ?? 0);
-    setUpdatedAt(payload.updatedAt ?? null);
-    setSnapshotFile(payload.snapshotFile ?? null);
-    return payload;
+    if (options.refresh) setRefreshing(true);
+    try {
+      const search = new URLSearchParams(params);
+      if (options.wait) search.set("wait", "1");
+      if (options.refresh) search.set("refresh", "1");
+      const payload = await fetchJson<{
+        stocks: RankedStock[];
+        screens?: SavedScreen[];
+        warming: boolean;
+        universe?: number;
+        target?: number;
+        updatedAt?: string | null;
+        quotesUpdatedAt?: string | null;
+        snapshotFile?: string | null;
+      }>(`/api/screener?${search.toString()}`, undefined, options.wait ? 180000 : 45000);
+      setStocks(payload.stocks);
+      setScreens(payload.screens ?? []);
+      setWarming(Boolean(payload.warming));
+      setScored(payload.universe ?? payload.stocks.length);
+      setTarget(payload.target ?? 0);
+      setUpdatedAt(payload.updatedAt ?? null);
+      setQuotesUpdatedAt(payload.quotesUpdatedAt ?? null);
+      setSnapshotFile(payload.snapshotFile ?? null);
+      return payload;
+    } finally {
+      if (options.refresh) setRefreshing(false);
+    }
   }
 
   useEffect(() => {
@@ -126,11 +135,24 @@ export default function ScreenerPage() {
 
   return (
     <div className="mx-auto max-w-[1320px] px-6 py-6">
-      <h1 className="serif text-3xl">Screener</h1>
-      <p className="mt-1 mb-5 text-sm muted">
-        Filter the local universe by Quant rating, factor grades, yield, and valuation.
-        {updatedAt ? ` Ranks as of ${formatDateTime(updatedAt)}.` : " Opens the latest daily snapshot."}
-      </p>
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="serif text-3xl">Screener</h1>
+          <p className="mt-1 text-sm muted">
+            Filter the universe by Quant rating, factor grades, yield, and valuation.
+            {quotesUpdatedAt ? ` Live quotes as of ${formatDateTime(quotesUpdatedAt)}.` : ""}
+            {updatedAt ? ` Ranks as of ${formatDateTime(updatedAt)}.` : ""}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="btn-ghost text-xs"
+          onClick={() => void load({ refresh: true }).catch((err: unknown) => setError(err instanceof Error ? err.message : "Refresh failed"))}
+          disabled={refreshing}
+        >
+          {refreshing ? "Refreshing…" : "Refresh Quotes"}
+        </button>
+      </div>
       {error && <div className="mb-4 text-sm text-[var(--down)]">{error}</div>}
       {warming && (
         <div className="mb-4 text-sm text-[var(--hold)]">
